@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useWedding } from "./WeddingProvider";
 import { youtubeEmbed, youtubeId, youtubeThumb } from "@/lib/youtube";
+import { hostNames } from "@/lib/wedding";
 
 export default function SaveTheDateVideo() {
   const wedding = useWedding();
@@ -30,7 +31,7 @@ export default function SaveTheDateVideo() {
           {playing ? (
             <iframe
               src={youtubeEmbed(id)}
-              title={`${wedding.groom} & ${wedding.bride} — Save the Date`}
+              title={`${hostNames(wedding)} — Save the Date`}
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
               referrerPolicy="strict-origin-when-cross-origin"
               allowFullScreen

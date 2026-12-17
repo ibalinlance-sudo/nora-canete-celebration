@@ -3,14 +3,20 @@ import { useState } from "react";
 import { useWedding } from "./WeddingProvider";
 import { IconChevron, Divider } from "./Icons";
 import Corners from "./Corners";
-import { Butterflies } from "./Butterflies";
-import Bubbles from "./Bubbles";
 
-// Bold every "Semi formal / Formal" (any case/spacing) so the attire stands out.
+// Bold the attire and the theme ("Semi formal / Formal", "Bridgerton elegance") so they stand out.
 function highlightAttire(text: string) {
-  return text.split(/(semi[\s-]?formal\s*\/\s*formal)/gi).map((part, i) =>
+  return text.split(/(semi[\s-]?formal\s*\/\s*formal|bridgerton elegance)/gi).map((part, i) =>
     i % 2 === 1 ? <strong key={i} className="attire-hl">{part}</strong> : part
   );
+}
+
+// light swatches (e.g. champagne) take dark lettering; the rest take ivory
+function isLight(hex: string) {
+  const m = /^#?([\da-f]{2})([\da-f]{2})([\da-f]{2})$/i.exec(hex.trim());
+  if (!m) return false;
+  const [r, g, b] = m.slice(1).map((h) => parseInt(h, 16));
+  return 0.299 * r + 0.587 * g + 0.114 * b > 160;
 }
 
 export default function DressCode() {
@@ -22,35 +28,37 @@ export default function DressCode() {
 
   return (
     <section id="dress-code" className="section dress bg-mist">
-      <Bubbles seed={3} />
-      <Corners at={["br"]} size="md" />
-      <Butterflies seed={5} spots={[[8, 20], [88, 58]]} />
+      <Corners at={["tl", "tr", "bl", "br"]} size="lg" still />
       <div className="container">
         <header className="sec-head reveal">
           <p className="label">Dress Code</p>
-          <h2 className="title">What to <em>Wear</em></h2>
+          <h2 className="title dress-title">{dc.kind || <>What to <em>Wear</em></>}</h2>
           <Divider />
-          {dc.subtitle && <p className="dress-sub">{dc.subtitle}</p>}
+          {dc.subtitle && <p className="dress-sub"><span className="label">Theme</span>{dc.subtitle}</p>}
         </header>
         {dc.showGuide !== false && dc.guideImage && (
           <figure className="dress-guide reveal reveal-zoom d1">
-            <span className="dress-arch" aria-hidden />
-            <img src={dc.guideImage} alt="Guest attire guide: a sage green suit for gentlemen and a champagne gown for ladies" width={946} height={1000} loading="lazy" decoding="async" />
+            <img src={dc.guideImage} alt="Guest attire guide" width={1200} height={800} loading="lazy" decoding="async" />
           </figure>
         )}
         <div className="narrow">
-          {dc.kind && <p className="dress-kind reveal">{dc.kind}</p>}
-          {showMotif && (
-            <div className="motif reveal d1">
+          {showMotif && (<>
+            <p className="label silks-cap reveal">The Palette</p>
+            <ul className="silks reveal d1" aria-label="Colour palette">
               {wedding.motif.map((c, i) => (
-                <div key={c.hex + c.name} className="motif-item" style={{ ["--i" as string]: i }}>
-                  <span className="motif-dot" style={{ background: c.hex }} />
-                  <span className="motif-name">{c.name}</span>
-                </div>
+                <li key={c.hex + c.name} className={`silk ${isLight(c.hex) ? "silk-light" : ""}`} style={{ ["--c" as string]: c.hex, ["--i" as string]: i }}>
+                  <span className="silk-name">{c.name}</span>
+                </li>
               ))}
-            </div>
+            </ul>
+          </>)}
+          {dc.intro && <p className="dress-note reveal">{highlightAttire(dc.intro)}</p>}
+          {(dc.reminderTitle || dc.reminder) && (
+            <aside className="dress-reminder reveal reveal-zoom d1">
+              {dc.reminderTitle && <p className="dress-reminder-title">{dc.reminderTitle}</p>}
+              {dc.reminder && <p className="dress-reminder-text">{dc.reminder}</p>}
+            </aside>
           )}
-          {dc.intro && <p className="dress-note reveal d1">{highlightAttire(dc.intro)}</p>}
           {groups.length > 0 && (
             <div className="acc reveal d1">
               {groups.map((g, i) => {

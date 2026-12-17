@@ -2,6 +2,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { useWedding } from "./WeddingProvider";
 import Monogram from "./Monogram";
+import { hostNames } from "@/lib/wedding";
 
 type Match = { name: string; table: string; guests: number };
 type Guest = Match & { mates: string[] };
@@ -155,7 +156,7 @@ export default function FindTable() {
         )}
 
         {w.seating?.note && <p className="ft-note">{w.seating.note}</p>}
-        <p className="ft-sign">{w.groom} <span>&amp;</span> {w.bride}</p>
+        <p className="ft-sign">{hostNames(w)}</p>
       </div>
     </main>
   );

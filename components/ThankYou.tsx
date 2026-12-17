@@ -4,8 +4,9 @@ import Monogram from "./Monogram";
 import { Divider } from "./Icons";
 import Corners from "./Corners";
 import { Butterflies } from "./Butterflies";
+import { hostNames } from "@/lib/wedding";
 
-/** A note of thanks, signed by the couple: the last word before the footer. */
+/** A note of thanks from the family: the last word before the footer. */
 export default function ThankYou() {
   const wedding = useWedding();
   const [line1, line2] = wedding.thanks.title;
@@ -23,7 +24,7 @@ export default function ThankYou() {
         <p className="thanks-body reveal d2">{wedding.thanks.body}</p>
         <div className="thanks-sign reveal d3">
           <span className="thanks-with">With all our love,</span>
-          <span className="thanks-names">{wedding.groom} <em>&amp;</em> {wedding.bride}</span>
+          <span className="thanks-names">The Family of {hostNames(wedding)}</span>
           <Monogram />
         </div>
       </div>

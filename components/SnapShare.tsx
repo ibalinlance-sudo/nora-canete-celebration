@@ -4,11 +4,11 @@ import { createPortal } from "react-dom";
 import qrcode from "qrcode-generator";
 import { useWedding } from "./WeddingProvider";
 import { QR } from "./Venues";
-import { Butterflies } from "./Butterflies";
 import Monogram from "./Monogram";
 import { IconCopy, IconCheck } from "./Icons";
 import { useToast, copyText } from "./useToast";
 import { resizeImage, blobToBase64 } from "./dashboard/upload";
+import { hostNames } from "@/lib/wedding";
 
 // while sending: how far along; when finished: what to tell the guest in the thank-you dialog
 type Progress = { at: number; total: number };
@@ -69,8 +69,8 @@ export default function SnapShare() {
   // the upload QR opens the site straight on this card (components/Opening.tsx skips the envelope for ?upload=1)
   const uploadUrl = url && `${url}?upload=1`;
 
-  const couple = `${wedding.groom} & ${wedding.bride}`;
-  const text = `You're invited to the wedding of ${couple}! ${wedding.hashtag ?? ""}`.trim();
+  const couple = hostNames(wedding);
+  const text = `You're invited to ${couple}'s ${wedding.occasion}! ${wedding.hashtag ?? ""}`.trim();
   const links = useMemo(() => {
     if (!url) return [];
     const u = encodeURIComponent(url), t = encodeURIComponent(text), ut = encodeURIComponent(`${text} ${url}`);
@@ -90,11 +90,11 @@ export default function SnapShare() {
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
-  const nativeShare = () => navigator.share({ title: `${couple} — Wedding`, text, url }).catch(() => {});
+  const nativeShare = () => navigator.share({ title: `${couple} — ${wedding.occasion}`, text, url }).catch(() => {});
   const saveQr = (value = url, kind = "invitation") => {
     const a = document.createElement("a");
     a.href = qrPng(value);
-    a.download = `${wedding.groom}-${wedding.bride}-${kind}-QR.png`.replace(/\s+/g, "-");
+    a.download = `${couple}-${kind}-QR.png`.replace(/\s+/g, "-");
     a.click();
   };
 
@@ -147,7 +147,6 @@ export default function SnapShare() {
 
   return (
     <section id="snap-share" className="section snap bg-sage">
-      <Butterflies seed={6} spots={[[9, 24], [90, 64]]} />
       <div className="snap-inner sage-card">
         <header className="snap-head reveal">
           {snap?.eyebrow !== "" && <p className="snap-eyebrow">{snap?.eyebrow ?? "Snap & Share"}</p>}
@@ -158,14 +157,14 @@ export default function SnapShare() {
         <div className={`snap-panel reveal d1 ${parts.length === 2 ? "is-two" : parts.length === 1 ? "is-one" : ""}`}>
           <span className="snap-seal" aria-hidden><Monogram /></span>
           {/* scan */}
-          {showScan && <div className="snap-col">
+          {showScan && <div className="snap-col is-scan">
             <ColHead n={num("scan")} title="Scan" sub="Open the invitation on any phone" />
             <div className="snap-qr">{url ? <QR value={url} label={`QR code for ${url}`} /> : <span className="snap-qr-wait" />}</div>
             <button type="button" className="snap-link" onClick={() => saveQr()} disabled={!url}>{Icons.download} Save QR</button>
           </div>}
 
           {/* share */}
-          {showShare && <div className="snap-col">
+          {showShare && <div className="snap-col is-share">
             <ColHead n={num("share")} title="Share" sub="Send it to family and friends" />
             <ul className="snap-socials">
               {links.map((l) => (
@@ -189,7 +188,7 @@ export default function SnapShare() {
 
           {/* upload */}
           {showUpload && (
-            <div className={`snap-col ${fromQr ? "snap-col-hi" : ""}`}>
+            <div className={`snap-col is-upload ${fromQr ? "snap-col-hi" : ""}`}>
               <ColHead n={num("upload")} title="Upload" sub={fromQr ? "Welcome! Pick the photos you took" : "Send us the photos you take"} />
               <input className="snap-name" value={guest} onChange={(e) => setGuest(e.target.value)} maxLength={60} placeholder="Your name (optional)" autoComplete="name" aria-label="Your name (optional)" />
               <button type="button" className="snap-drop" disabled={busy} onClick={() => input.current?.click()}
@@ -237,7 +236,7 @@ export default function SnapShare() {
             {result.sent > 0 && wallHere && (
               <p className="snap-done-note">
                 {wedding.moments?.approval
-                  ? `They'll appear on the Shared Moments wall once ${couple} approve them.`
+                  ? `They'll appear on the Shared Moments wall once the family approves them.`
                   : "They're now on the Shared Moments wall with everyone else's."}
               </p>
             )}

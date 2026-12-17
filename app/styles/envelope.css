@@ -1,5 +1,5 @@
 /* ─── Cover: the sealed envelope (components/IntroScene.tsx) ───
-   Plain ivory paper with champagne hairline folds and a sage wax seal stamped with the initials.
+   Ivory paper with gold hairline folds, a lavender damask liner and the rose wax seal with its ribbon.
    Stages on .cover (timings match open() / proceed() in components/Opening.tsx):
    is-closed → is-opening (seal lifts, flap folds back, 1s) → is-rising (long card drawn out, 1.7s)
    → is-ready (waits for "View Invitation") → is-leaving (the card's words fade, the envelope sinks away, the blank card
@@ -13,12 +13,16 @@
   --env-ease: cubic-bezier(0.45, 0, 0.2, 1);
   position: fixed; inset: 0; z-index: 100;
   display: grid; place-items: center; padding: 18px; overflow: hidden;
-  /* the couple's leaf backdrop (public/images/details/background.png, served as .webp), softened in the middle
-     so the envelope and the words sit on calm paper */
+  /* a garden at golden hour: lavender, blush and sage glows over warm parchment with a faint damask,
+     calm in the middle so the envelope and the words sit on clean paper */
   background:
-    radial-gradient(ellipse 58% 46% at 50% 50%, color-mix(in srgb, var(--ivory) 70%, transparent) 0%, transparent 100%),
-    url("/images/details/background.webp") center / cover no-repeat,
-    var(--ivory);
+    radial-gradient(ellipse 58% 46% at 50% 50%, color-mix(in srgb, var(--ivory) 82%, transparent) 0%, transparent 100%),
+    radial-gradient(ellipse 55% 45% at 0% 0%, color-mix(in srgb, var(--lavender) 40%, transparent), transparent 70%),
+    radial-gradient(ellipse 50% 42% at 100% 0%, color-mix(in srgb, var(--blush) 36%, transparent), transparent 70%),
+    radial-gradient(ellipse 55% 45% at 0% 100%, color-mix(in srgb, var(--blush) 30%, transparent), transparent 70%),
+    radial-gradient(ellipse 55% 45% at 100% 100%, color-mix(in srgb, var(--lavender) 34%, transparent), transparent 70%),
+    var(--damask-soft) center / 72px,
+    var(--leaf-cream);
   transition: opacity 0.9s var(--ease) 0.9s, visibility 0s linear 1.8s;
 }
 .cover.is-leaving { opacity: 0; visibility: hidden; }

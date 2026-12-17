@@ -7,6 +7,7 @@ import Monogram from "./Monogram";
 import IntroScene, { type Stage } from "./IntroScene";
 import { menuSections } from "@/lib/sections";
 import { Butterfly } from "./Butterflies";
+import { hostNames } from "@/lib/wedding";
 
 /** Butterflies that rise across the menu sheet as it opens: start (left %), drift and turn, size, delay. */
 const MENU_FLIGHT: CSSProperties[] = [
@@ -180,7 +181,7 @@ export default function Opening() {
           ))}
         </div>
         <div className="menu-panel">
-          <p className="menu-eyebrow">The Wedding of {wedding.groom} &amp; {wedding.bride}</p>
+          <p className="menu-eyebrow">{hostNames(wedding)}&rsquo;s {wedding.occasionShort}</p>
           <ol>
             {sections.map(([label, id], i) => (
               <li key={id} style={{ transitionDelay: menu ? `${0.15 + i * 0.05}s` : "0s" }}>
@@ -193,7 +194,8 @@ export default function Opening() {
           </ol>
           <div className="menu-foot">
             <Monogram />
-            <span>{weekday}, {wedding.dateLabel}{wedding.ceremony.time ? ` · ${wedding.ceremony.time}` : ""}</span>
+            <span>{weekday}, {wedding.dateLabel}</span>
+            {wedding.ceremony.time && <span>{wedding.ceremony.time}</span>}
             <span>{wedding.ceremony.name}</span>
           </div>
         </div>

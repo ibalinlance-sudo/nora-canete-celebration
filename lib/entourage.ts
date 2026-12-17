@@ -52,6 +52,10 @@ export function customRoleOf(role: string, custom: CustomRole[] = []): CustomRol
 /** Which entourage group an invite's role points to, or null for a guest-only invite. */
 export function slotOf(role: string, custom: CustomRole[] = []): Slot | null {
   const r = (role || "").toLowerCase().replace(/[’']/g, "'");
+  // a custom role named exactly as typed ("8 Candles", "8 Roses") wins first, unless it is itself a built-in
+  // sponsor/parent role saved from an earlier version (those stay built in)
+  const exact = customRoleOf(role, custom);
+  if (exact && !/sponsor|parent|family/i.test(exact.label)) return { group: "custom", sub: exact.label.trim() || exact.ask.trim() };
   // parents and the three secondary sponsors are built in now (they win over an older custom role of the same name)
   if (/parent|father|mother|family/.test(r) && /groom/.test(r)) return { group: "parentsGroom" };
   if (/parent|father|mother|family/.test(r) && /bride/.test(r)) return { group: "parentsBride" };

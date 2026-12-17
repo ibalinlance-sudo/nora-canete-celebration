@@ -10,8 +10,8 @@ import { useEffect, useRef } from "react";
  *  parts the near ones. They fade in and out (never pop), are drawn from cached sprites (cheap on phones), stop
  *  when the tab is hidden, never take a tap, and stay off for visitors who ask for less motion. */
 
-const GLOW = ["#a7b59a", "#8c9c7e", "#e6d5b5", "#d9c39a", "#b9a37a", "#fffaf0"];
-const LEAF = ["#9fae8f", "#8a9a79", "#e3d2ae", "#efe6d2"];
+const GLOW = ["#c8b4dc", "#b9a0d0", "#f0c9c8", "#e8d3a2", "#d4b06a", "#fffaf0"];
+const LEAF = ["#e8b6b5", "#cbb5df", "#f3d6d4", "#efe6d2"];
 type Kind = "bokeh" | "speck" | "spark" | "leaf";
 type P = {
   kind: Kind; x: number; y: number; vx: number; vy: number; r: number; depth: number; c: string;
@@ -122,7 +122,7 @@ export default function MotifParticles() {
           ctx.scale(Math.max(0.15, Math.abs(Math.cos(p.ph * p.tumble * 1.3))), 1);
           ctx.fillStyle = p.c;
           ctx.beginPath(); ctx.moveTo(0, -p.r); ctx.quadraticCurveTo(p.r * 0.75, 0, 0, p.r); ctx.quadraticCurveTo(-p.r * 0.75, 0, 0, -p.r); ctx.fill();
-          ctx.globalAlpha = alpha * 0.5; ctx.strokeStyle = "#6f7f62"; ctx.lineWidth = 0.5;
+          ctx.globalAlpha = alpha * 0.5; ctx.strokeStyle = "#a77d99"; ctx.lineWidth = 0.5;
           ctx.beginPath(); ctx.moveTo(0, -p.r * 0.8); ctx.lineTo(0, p.r * 0.8); ctx.stroke();
           ctx.restore();
         }

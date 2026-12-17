@@ -22,14 +22,37 @@ export const IconHeart = (p: { className?: string; size?: number }) => (
 
 export const scheduleIcons = { clock: IconClock, church: IconChurch, glass: IconGlass, dinner: IconDinner };
 
-/* ── Minimalist ornaments (hairlines in sage / champagne; they take the surrounding colour) ── */
+/* ── Regency ornaments (antique gold; they take the surrounding colour) ── */
 
-/** A hairline with a pair of small leaves at its centre: the divider under section titles. */
+/** A gilded scroll flourish: fine rules ending in curled acanthus scrolls, a small fleuron at the centre.
+ *  The divider under section titles and between the lines of the invitation. */
 export const Divider = ({ className = "" }: { className?: string }) => (
-  <svg className={`divider ${className}`} viewBox="0 0 200 20" aria-hidden fill="none" stroke="currentColor" strokeWidth=".8" strokeLinecap="round">
-    <path d="M14 10H76M124 10H186" />
-    <path d="M99 10c-6-6.5-15-7-21-2c6 5.5 15 5 21 2Z M101 10c6-6.5 15-7 21-2c-6 5.5-15 5-21 2Z" fill="currentColor" fillOpacity=".14" />
-    <circle cx="100" cy="10" r="1.3" fill="currentColor" stroke="none" />
+  <svg className={`divider ${className}`} viewBox="0 0 240 28" aria-hidden fill="none" stroke="currentColor" strokeWidth=".9" strokeLinecap="round" strokeLinejoin="round">
+    {/* the rules, thinning out to points */}
+    <path d="M8 14H70M170 14H232" strokeWidth=".7" />
+    <circle cx="5" cy="14" r="1.1" fill="currentColor" stroke="none" />
+    <circle cx="235" cy="14" r="1.1" fill="currentColor" stroke="none" />
+    {/* scrolls either side of the centre */}
+    <path d="M70 14c8 0 14-6 22-6c6 0 9 4 6 7c-2.4 2.4-6 .6-5-2" />
+    <path d="M70 14c8 0 14 6 22 6c6 0 9-4 6-7" />
+    <path d="M170 14c-8 0-14-6-22-6c-6 0-9 4-6 7c2.4 2.4 6 .6 5-2" />
+    <path d="M170 14c-8 0-14 6-22 6c-6 0-9-4-6-7" />
+    {/* the fleuron: a lily-like bud with two curled leaves and a pearl */}
+    <path d="M120 3c-3.2 4-3.6 7.6 0 11c3.6-3.4 3.2-7 0-11Z" fill="currentColor" fillOpacity=".55" />
+    <path d="M120 14c-4.6-.2-9.6 1.6-11 5.4c3.6.8 8-.8 11-5.4Zm0 0c4.6-.2 9.6 1.6 11 5.4c-3.6.8-8-.8-11-5.4Z" fill="currentColor" fillOpacity=".3" />
+    <path d="M108 9.5c-2.2 1.4-1.6 4 .6 4M132 9.5c2.2 1.4 1.6 4-.6 4" />
+    <circle cx="120" cy="22.6" r="1.7" fill="currentColor" stroke="none" />
+    <circle cx="104" cy="14" r="1" fill="currentColor" stroke="none" />
+    <circle cx="136" cy="14" r="1" fill="currentColor" stroke="none" />
+  </svg>
+);
+
+/** A short ornamental rule with a diamond at its centre: between the date, the time and the venue. */
+export const Flourish = ({ className = "" }: { className?: string }) => (
+  <svg className={`flourish ${className}`} viewBox="0 0 160 12" aria-hidden fill="none" stroke="currentColor" strokeWidth=".8" strokeLinecap="round">
+    <path d="M6 6H66M94 6H154" />
+    <path d="M66 6c4-3.4 8-3.4 10 0c-2 3.4-6 3.4-10 0ZM94 6c-4-3.4-8-3.4-10 0c2 3.4 6 3.4 10 0Z" fill="currentColor" fillOpacity=".25" />
+    <path d="M80 1.6 84.4 6 80 10.4 75.6 6Z" fill="currentColor" stroke="none" />
   </svg>
 );
 

@@ -1,5 +1,5 @@
 "use client";
-// The first thing guests see: a plain ivory envelope sealed with the couple's initials.
+// The first thing guests see: an ivory envelope lined with lavender damask, sealed with the rose wax seal.
 // Tapping the seal (or the button) breaks the seal in a burst of light, lifts the flap and draws the long card out; it waits there for the guest
 // to tap "View Invitation" (or the card), then the envelope sinks away and the card dissolves into the hero.
 // closed → opening (seal cracks and falls away in a burst of light, flap folds back) → rising (card drawn out) → ready (waiting for the guest)
@@ -8,12 +8,12 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { useWedding } from "./WeddingProvider";
 import { weekdayOf } from "@/lib/date";
-import { defaultWedding } from "@/lib/wedding";
+import { defaultWedding, hostNames } from "@/lib/wedding";
 import Monogram from "./Monogram";
-import CoupleName from "./CoupleName";
+import CoupleName, { Occasion } from "./CoupleName";
 import Corners from "./Corners";
 import { EnvelopeButterflies } from "./Butterflies";
-import { Divider } from "./Icons";
+import { Divider, Flourish } from "./Icons";
 
 export type Stage = "closed" | "opening" | "rising" | "ready" | "leaving" | "open";
 
@@ -69,20 +69,22 @@ export default function IntroScene({ stage, guest, onOpen, onContinue }: Props) 
   useEffect(() => { if (ready) next.current?.focus({ preventScroll: true }); }, [ready]);
 
   return (
-    <div className={`cover is-${stage}`} role="dialog" aria-modal="true" aria-label={`Wedding invitation of ${wedding.groom} and ${wedding.bride}`}>
+    <div className={`cover is-${stage}`} role="dialog" aria-modal="true" aria-label={`Invitation to ${hostNames(wedding)}’s ${wedding.occasion}`}>
       <div className="cover-motes" aria-hidden>
         {MOTES.map((m, i) => <span key={i} className="mote" style={m} />)}
+      </div>
+      {/* the Regency florals in the four corners of the screen */}
+      <div className="cover-corners" aria-hidden>
+        <Corners at={["tl", "tr"]} size="lg" still />
+        <Corners at={["bl", "br"]} size="lg" still />
       </div>
       <div className="cover-scene">
         <header className="cover-head">
           {guest && <p className="cover-dear">Dear {guest},</p>}
-          {o.eyebrow && <p className="label cover-eyebrow">{o.eyebrow}</p>}
+          {o.eyebrow && <p className="label cover-eyebrow">{o.eyebrow}{o.invited ? ` ${o.invited}` : ""}</p>}
+          {o.to && <p className="cover-heading">{o.to} <span>of</span></p>}
           <CoupleName className="cover-name-img">
-            <p className="cover-names">
-              <span>{wedding.groom}</span>
-              <em aria-label="and">&amp;</em>
-              <span>{wedding.bride}</span>
-            </p>
+            <p className="cover-names"><span>{hostNames(wedding)}&rsquo;s</span></p>
           </CoupleName>
         </header>
 
@@ -90,8 +92,15 @@ export default function IntroScene({ stage, guest, onOpen, onContinue }: Props) 
           {/* the inside of the envelope: a paper border around a liner of the couple's leaf paper */}
           <svg className="env-paper env-back" viewBox="0 0 600 400" preserveAspectRatio="none" aria-hidden>
             <defs>
+              {/* lavender damask: a trellis of fine gold lines with a small fleuron in each diamond */}
+              <pattern id="env-damask-tile" patternUnits="userSpaceOnUse" width="40" height="40">
+                <path d="M20 0 40 20 20 40 0 20Z" fill="none" stroke="#c9a96a" strokeOpacity=".45" strokeWidth=".6" />
+                <path d="M20 13c-2.4 3-2.4 5 0 7c2.4-2 2.4-4 0-7Zm0 7c-3.2-.2-5.6 1.2-6.4 3.4c2.4.4 4.6-.6 6.4-3.4Zm0 0c3.2-.2 5.6 1.2 6.4 3.4c-2.4.4-4.6-.6-6.4-3.4Z" fill="#b9a0d0" fillOpacity=".55" />
+              </pattern>
+              <g id="env-damask"><rect width="600" height="400" fill="url(#env-damask-tile)" /></g>
               <pattern id="env-liner" patternUnits="userSpaceOnUse" width="600" height="400">
-                <image href="/images/details/background.webp" x="-40" y="-100" width="680" height="680" preserveAspectRatio="xMidYMid slice" />
+                <rect width="600" height="400" fill="#e9def0" />
+                <use href="#env-damask" />
               </pattern>
             </defs>
             <rect width="600" height="400" />
@@ -101,21 +110,23 @@ export default function IntroScene({ stage, guest, onOpen, onContinue }: Props) 
           {/* the long card inside: drawn out of the pocket when the envelope opens; tapping it carries on */}
           <div className="env-card-wrap">
             <div className="env-card" aria-hidden={closed} onClick={ready ? onContinue : undefined}>
-              <Corners at={["tl", "tr"]} size="sm" drift={0} />
+              <Corners at={["tl", "tr"]} size="sm" still />
               <div className="env-card-in">
                 <Monogram className="env-card-mono" />
                 {o.eyebrow && <p className="label env-card-eyebrow">{o.eyebrow}</p>}
-                {(o.invited || o.to) && <p className="env-card-invited">{o.invited} {o.to}</p>}
+                {o.invited && <p className="env-card-invited">{o.invited}</p>}
+                {o.to && <p className="env-card-heading">{o.to}</p>}
+                <p className="env-card-of">of</p>
                 <CoupleName className="env-card-name-img">
-                  <p className="env-card-names">
-                    <span>{wedding.groom}</span>
-                    <em>&amp;</em>
-                    <span>{wedding.bride}</span>
-                  </p>
+                  <p className="env-card-names"><span>{hostNames(wedding)}&rsquo;s</span></p>
                 </CoupleName>
-                {!wedding.nameImage && <Divider className="env-card-divider" />}
-                <p className="label env-card-date">{date}{o.showTime && ceremony.time ? ` · ${ceremony.time}` : ""}</p>
+                <Occasion className="env-card-occasion" />
+                <Divider className="env-card-divider" />
+                <p className="label env-card-date">{date}</p>
+                {o.showTime && ceremony.time && <p className="env-card-time">{ceremony.time}</p>}
+                <Flourish className="env-card-flourish" />
                 {o.showVenue && ceremony.name && <p className="env-card-venue">{ceremony.name}</p>}
+                {o.showVenue && ceremony.address && <p className="label env-card-place">{ceremony.address}</p>}
                 {showReception && <p className="env-card-reception">Reception · {reception.name}</p>}
                 {o.cardNote && <p className="env-card-note">{o.cardNote}</p>}
                 {o.cardClosing && <p className="env-card-closing">{o.cardClosing}</p>}
@@ -136,7 +147,8 @@ export default function IntroScene({ stage, guest, onOpen, onContinue }: Props) 
             <svg className="env-paper env-flap-in" viewBox="0 0 600 252" preserveAspectRatio="none">
               <defs>
                 <pattern id="env-liner-flap" patternUnits="userSpaceOnUse" width="600" height="252">
-                  <image href="/images/details/background.webp" x="-40" y="-40" width="680" height="680" preserveAspectRatio="xMidYMid slice" />
+                  <rect width="600" height="252" fill="#e9def0" />
+                  <use href="#env-damask" />
                 </pattern>
               </defs>
               <path d={FLAP} />
@@ -174,7 +186,12 @@ export default function IntroScene({ stage, guest, onOpen, onContinue }: Props) 
         </div>
 
         <footer className="cover-foot">
-          <p className="label cover-date">{date}</p>
+          <div className="cover-when">
+            <Flourish className="cover-flourish" />
+            <p className="label cover-weekday">{weekdayOf(wedding)}</p>
+            <p className="cover-date">{wedding.dateLabel}</p>
+            {ceremony.time && <p className="cover-time">{ceremony.time}</p>}
+          </div>
           <button type="button" className="btn btn-solid cover-btn" onClick={onOpen} disabled={!closed}>{o.button || "Open Invitation"}</button>
           <p className="cover-count" suppressHydrationWarning>{count || o.hint}</p>
         </footer>

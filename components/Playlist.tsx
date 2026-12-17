@@ -105,8 +105,8 @@ export default function Playlist() {
     <section id="playlist" className="section sec-cream pl">
       <div className="container">
         <header className="sec-head reveal">
-          <p className="eyebrow">Our Wedding Playlist</p>
-          <h2 className="title">Songs of <em>Us</em></h2>
+          <p className="eyebrow">The Celebration Playlist</p>
+          <h2 className="title">Her Favourite <em>Songs</em></h2>
           <div className="rule" />
           {wedding.playlist?.intro && <p className="pl-intro">{wedding.playlist.intro}</p>}
         </header>

@@ -1,4 +1,4 @@
-import type { Wedding } from "./wedding";
+import { hostNames, type Wedding } from "./wedding";
 
 export const weddingDate = (w: Wedding) => new Date(w.dateISO);
 
@@ -15,15 +15,18 @@ const pad = (n: number) => String(n).padStart(2, "0");
 const utcStamp = (d: Date) =>
   `${d.getUTCFullYear()}${pad(d.getUTCMonth() + 1)}${pad(d.getUTCDate())}T${pad(d.getUTCHours())}${pad(d.getUTCMinutes())}00Z`;
 
+// the celebration's own start and end (endISO); without an end, five hours
 function eventRange(w: Wedding) {
-  const start = new Date(weddingDate(w).getTime() - 30 * 60 * 1000); // call time: 30 min before ceremony
-  const end = new Date(weddingDate(w).getTime() + 8 * 60 * 60 * 1000);
+  const start = weddingDate(w);
+  const endMs = w.endISO ? Date.parse(w.endISO) : NaN;
+  const end = new Date(Number.isNaN(endMs) || endMs <= start.getTime() ? start.getTime() + 5 * 60 * 60 * 1000 : endMs);
   return { start, end };
 }
 
-const eventTitle = (w: Wedding) => `${w.groom} & ${w.bride}'s Wedding`;
+const eventTitle = (w: Wedding) => `${hostNames(w)}'s ${w.occasion}`;
 const eventDetails = (w: Wedding) =>
-  `Ceremony: ${w.ceremony.name}, ${w.ceremony.address} (${w.ceremony.time})\nReception: ${w.reception.name}${w.reception.address ? ", " + w.reception.address : ""} (${w.reception.time})`;
+  [`${w.heading}${w.ceremony.time ? ` · ${w.ceremony.time}` : ""}`, `${w.ceremony.name}${w.ceremony.address ? ", " + w.ceremony.address : ""}`,
+    "Dress code: " + (w.dressCode.kind || "Semi-Formal") + (w.dressCode.subtitle ? ` · ${w.dressCode.subtitle}` : "")].join("\n");
 
 export function googleCalendarUrl(w: Wedding) {
   const { start, end } = eventRange(w);
@@ -32,7 +35,7 @@ export function googleCalendarUrl(w: Wedding) {
     text: eventTitle(w),
     dates: `${utcStamp(start)}/${utcStamp(end)}`,
     details: eventDetails(w),
-    location: `${w.ceremony.name}, ${w.ceremony.address}`,
+    location: [w.ceremony.name, w.ceremony.address].filter(Boolean).join(", "),
   });
   return `https://calendar.google.com/calendar/render?${q}`;
 }
@@ -41,16 +44,16 @@ export function downloadIcs(w: Wedding) {
   const { start, end } = eventRange(w);
   const esc = (s: string) => s.replace(/[,;\\]/g, (c) => "\\" + c).replace(/\n/g, "\\n");
   const ics = [
-    "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//wedding//invite//EN", "BEGIN:VEVENT",
-    `UID:${utcStamp(start)}-wedding@invite`, `DTSTAMP:${utcStamp(new Date())}`,
+    "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//celebration//invite//EN", "BEGIN:VEVENT",
+    `UID:${utcStamp(start)}-celebration@invite`, `DTSTAMP:${utcStamp(new Date())}`,
     `DTSTART:${utcStamp(start)}`, `DTEND:${utcStamp(end)}`,
     `SUMMARY:${esc(eventTitle(w))}`, `DESCRIPTION:${esc(eventDetails(w))}`,
-    `LOCATION:${esc(`${w.ceremony.name}, ${w.ceremony.address}`)}`,
-    "BEGIN:VALARM", "TRIGGER:-P1D", "ACTION:DISPLAY", "DESCRIPTION:Wedding tomorrow", "END:VALARM",
+    `LOCATION:${esc([w.ceremony.name, w.ceremony.address].filter(Boolean).join(", "))}`,
+    "BEGIN:VALARM", "TRIGGER:-P1D", "ACTION:DISPLAY", "DESCRIPTION:Celebration tomorrow", "END:VALARM",
     "END:VEVENT", "END:VCALENDAR",
   ].join("\r\n");
   const url = URL.createObjectURL(new Blob([ics], { type: "text/calendar" }));
-  const a = Object.assign(document.createElement("a"), { href: url, download: "wedding.ics" });
+  const a = Object.assign(document.createElement("a"), { href: url, download: "celebration.ics" });
   a.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }

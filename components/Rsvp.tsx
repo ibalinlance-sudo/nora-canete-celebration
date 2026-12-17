@@ -42,11 +42,11 @@ export default function Rsvp() {
         <p className="label">Will you join us?</p>
         <h2 className="title rsvp-title">Kindly <em>Reply</em></h2>
         <Divider />
-        <div className="rsvp-deadline">
+        {deadline && <div className="rsvp-deadline">
           <span>Kindly reply by</span>
           <strong>{deadline}</strong>
           {daysLeft !== null && daysLeft >= 0 && <small>{daysLeft === 0 ? "Today is the last day" : `${daysLeft} day${daysLeft === 1 ? "" : "s"} left to respond`}</small>}
-        </div>
+        </div>}
         <p className="rsvp-text">{message}</p>
         <button className="btn btn-solid rsvp-btn" onClick={() => setOpen(true)}>
           <span>Respond Now</span> <IconArrow />
@@ -104,7 +104,7 @@ function RsvpModal({ deadline, maxGuests, mode, defaultName, onClose }: { deadli
     if (!name.trim()) return setErr("Please enter your name.");
     if (!attending) return setErr("Please let us know if you can attend.");
     if ((attending === "yes" || phone.trim()) && !/^\+?[0-9][0-9 ()\-.]{6,19}$/.test(phone.trim())) return setErr("Please enter a valid phone number.");
-    if (msg.trim().length < 3) return setErr("Please leave a short message for the couple.");
+    if (msg.trim().length < 3) return setErr("Please leave a short birthday message.");
     setErr("");
     setStatus("sending");
     try {
@@ -169,7 +169,7 @@ function RsvpModal({ deadline, maxGuests, mode, defaultName, onClose }: { deadli
         <input type="tel" inputMode="tel" value={phone} onChange={(e) => setPhone(e.target.value.slice(0, 20))} autoComplete="tel" placeholder="e.g. 0917 123 4567" />
       </label>
       <label className="rm-field">
-        <span className="rm-label">{attending === "no" ? "A few words for the couple" : "A message for the couple"}</span>
+        <span className="rm-label">{attending === "no" ? "A few words for the celebrant" : "A birthday message"}</span>
         <textarea value={msg} onChange={(e) => setMsg(e.target.value.slice(0, MAX_MSG))} rows={search ? 2 : 3} required
           placeholder={attending === "no" ? "Send your love and best wishes…" : "Share a blessing, a memory or a few kind words…"} />
         <small className="rm-hint rm-count"><span>Shared on our wishes wall</span><span>{msg.length}/{MAX_MSG}</span></small>
@@ -202,7 +202,7 @@ function RsvpModal({ deadline, maxGuests, mode, defaultName, onClose }: { deadli
             <header className="rm-head">
               <Monogram />
               <h3 id="rm-title" className="rm-title">Will you join us?</h3>
-              <p className="rm-eyebrow">Kindly reply by {deadline}</p>
+              {deadline && <p className="rm-eyebrow">Kindly reply by {deadline}</p>}
               {search ? (
                 <ol className="rm-steps" aria-label="Steps">
                   {["Find your name", "Your answer", "Details"].map((t, i) => (
@@ -252,7 +252,7 @@ function RsvpModal({ deadline, maxGuests, mode, defaultName, onClose }: { deadli
                   {choices}
                   {attending ? details : (
                     <label className="rm-field">
-                      <span className="rm-label">A message for the couple</span>
+                      <span className="rm-label">A birthday message</span>
                       <textarea value={msg} onChange={(e) => setMsg(e.target.value.slice(0, MAX_MSG))} rows={3} required placeholder="Share a blessing, a memory or a few kind words…" />
                       <small className="rm-hint rm-count"><span>Shared on our wishes wall</span><span>{msg.length}/{MAX_MSG}</span></small>
                     </label>
@@ -261,7 +261,7 @@ function RsvpModal({ deadline, maxGuests, mode, defaultName, onClose }: { deadli
               )}
 
               {err && <p className="rm-err" role="alert">{err}</p>}
-              {status === "error" && <p className="rm-err" role="alert">Sorry, we couldn&apos;t send your RSVP. Please try again or message the couple directly.</p>}
+              {status === "error" && <p className="rm-err" role="alert">Sorry, we couldn&apos;t send your RSVP. Please try again or message the family directly.</p>}
             </div>
 
             {search && picked && !attending && (

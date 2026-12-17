@@ -1,0 +1,487 @@
+/* ─── Bridgerton Elegance: the Regency finish ───
+   Loaded last, so it refines everything before it: type, gilded lettering, ornate gold frames, buttons, the hero
+   card, the invitation card, the dress-code cartouche and the envelope's card. Tokens: app/globals.css. */
+
+/* ─── Type ─── */
+body { font-size: 19.5px; font-weight: 500; line-height: 1.72; }
+.label, .eyebrow { font-family: var(--font-label); font-weight: 500; font-size: 12px; letter-spacing: 0.24em; color: var(--gold-deep); }
+.title { font-weight: 400; letter-spacing: 0; color: var(--brown); font-size: clamp(36px, 5.8vw, 54px); }
+.title em, .amp { font-family: var(--font-display); font-style: italic; color: var(--wine); }
+.lead { font-size: 20px; }
+.divider { width: 230px; color: var(--gold); }
+.flourish { display: block; width: 150px; height: auto; margin: 0 auto; color: var(--gold); }
+::selection { background: color-mix(in srgb, var(--lavender) 45%, transparent); color: var(--brown-2); }
+
+/* ─── Buttons: dusty purple with a gilt inner rule ─── */
+.btn { border-color: var(--gold); color: var(--brown); font-family: var(--font-label); font-weight: 500; letter-spacing: 0.2em; border-radius: 2px; }
+.btn:hover { background: var(--brown); border-color: var(--brown); color: var(--ivory); }
+.btn-solid, .btn-gold {
+  background: linear-gradient(180deg, #8d6c8d, var(--brown) 55%, #725272); border-color: var(--gold); color: #fff8ec;
+  box-shadow: inset 0 0 0 3px color-mix(in srgb, var(--brown) 100%, transparent), inset 0 0 0 4px color-mix(in srgb, var(--gold-soft) 75%, transparent), 0 10px 22px -14px rgba(80, 50, 80, 0.7);
+}
+.btn-solid:hover, .btn-gold:hover { background: linear-gradient(180deg, #9a789a, #86668a 55%, #7a5a7a); border-color: var(--gold); }
+.link { color: var(--brown); }
+
+/* ─── The cameo (Monogram) and the gilded name (CoupleName) ─── */
+.monogram { aspect-ratio: 1774 / 887; }
+.couple-name {
+  display: block; aspect-ratio: 1400 / 467; margin: 0 auto;
+  background: linear-gradient(180deg, #d8b46a 0%, var(--gold) 48%, #8a6526 100%);
+  -webkit-mask: center / contain no-repeat; mask: center / contain no-repeat;
+  filter: drop-shadow(0 1px 0 rgba(255, 250, 235, 0.6));
+}
+
+/* ─── Nav & menu ─── */
+.nav { color: var(--gold-deep); }
+.nav.solid, .nav.menu-open { color: var(--gold-soft); background: color-mix(in srgb, var(--brown) 97%, transparent); }
+.mn-label { font-weight: 400; }
+.menu-foot { font-family: var(--font-display); }
+
+/* ─── Hero: the printed card ─── */
+.hero { padding: 118px 24px 110px; }
+.hero::before { inset: 74px clamp(12px, 2.6vw, 30px) clamp(12px, 2.6vw, 30px); border: 1.5px solid color-mix(in srgb, var(--gold) 55%, transparent); border-radius: 26px 26px 4px 4px; }
+.hero::after { inset: 82px clamp(20px, 3.4vw, 40px) clamp(20px, 3.4vw, 40px); border-color: color-mix(in srgb, var(--gold) 28%, transparent); border-radius: 20px 20px 2px 2px; }
+.hero-inner { max-width: 760px; padding: clamp(8px, 2vw, 20px) clamp(8px, 3vw, 28px); }
+.hero-inner::before { inset: -4% -10%; background: radial-gradient(closest-side, color-mix(in srgb, var(--paper) 92%, transparent), color-mix(in srgb, var(--paper) 60%, transparent) 70%, transparent); }
+.hero-inner > :nth-child(n + 6) { transition-delay: 0.6s; }
+.hero-inner > :nth-child(n + 10) { transition-delay: 0.85s; }
+.hero-cameo { display: block; color: var(--gold); margin-bottom: 18px; }
+.hero-cameo .monogram { font-size: clamp(30px, 6vw, 44px); filter: drop-shadow(0 1px 0 rgba(255, 250, 235, 0.8)); }
+.hero .hero-eyebrow { margin: 0 0 2px; font-size: clamp(12px, 1.9vw, 16px); letter-spacing: 0.22em; color: var(--gold-deep); }
+.hero-to { display: flex; align-items: center; justify-content: center; gap: 14px; font-family: var(--font-label); font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold-deep); }
+.hero-to::before, .hero-to::after { content: ""; width: 54px; height: 1px; background: var(--line); }
+.hero-heading {
+  font-family: var(--font-display); font-style: italic; font-weight: 500; line-height: 1.15; color: var(--brown);
+  font-size: clamp(27px, 5vw, 44px); margin-top: 8px;
+}
+.hero-of { font-family: var(--font-display); font-style: italic; font-size: clamp(18px, 2.6vw, 24px); line-height: 1; color: var(--brown); margin-top: 6px; }
+.hero-names-art { margin: 6px 0 0; display: flex; flex-direction: column; align-items: center; }
+.hero-name-img { width: min(720px, 90vw); }
+.hero-name { font-family: var(--font-script); font-weight: 400; font-size: clamp(60px, 12vw, 116px); color: var(--gold); }
+.hero-occasion {
+  display: block; margin-top: clamp(-14px, -1.4vw, -6px);
+  font-family: var(--font-script); font-weight: 400; font-size: clamp(52px, 10vw, 96px); line-height: 1.05; color: var(--brown);
+}
+.hero-occasion b { font-weight: 400; }
+.hero-occasion sup { font-size: 0.42em; vertical-align: 0.95em; margin: 0 0.06em 0 0.02em; }
+.hero-divider { width: min(300px, 74vw); margin: 18px auto 18px; }
+.hero .hero-date { display: block; font-family: var(--font-label); font-weight: 600; font-size: clamp(19px, 3.4vw, 30px); letter-spacing: 0.12em; color: var(--brown); line-height: 1.25; }
+.hero-time { margin-top: 4px; font-family: var(--font-label); font-weight: 500; font-size: clamp(14px, 2.2vw, 19px); letter-spacing: 0.14em; color: var(--brown); }
+.hero-flourish { width: min(220px, 60vw); margin: 16px auto 12px; }
+.hero .hero-venue { margin-top: 0; font-family: var(--font-display); font-style: italic; font-weight: 500; font-size: clamp(23px, 3.6vw, 32px); line-height: 1.2; color: var(--brown); }
+.hero-place { margin-top: 6px; font-size: clamp(11px, 1.6vw, 13.5px); letter-spacing: 0.2em; color: var(--ink-soft); }
+.hero-count-cap { margin-top: 34px; font-family: var(--font-display); font-size: clamp(18px, 2.2vw, 21px); color: var(--wine); }
+.hero .unit { box-shadow: inset 0 0 0 4px var(--paper), inset 0 0 0 5px color-mix(in srgb, var(--gold) 30%, transparent), 0 14px 26px -20px rgba(80, 50, 80, 0.45); border-color: var(--line-soft); border-radius: 3px; }
+.hero .num { font-family: var(--font-display); font-weight: 400; color: var(--brown); }
+.hero .lbl { font-family: var(--font-label); color: var(--gold-deep); }
+.hero .hero-scroll .hero-scroll-text { color: var(--gold-deep); }
+/* the corners frame the card without touching the words */
+.hero .corner-tl, .hero .corner-tr { top: 52px; }
+.hero .corner-sm { width: clamp(90px, 17vw, 190px); opacity: 0.85; }
+.hero::after { display: none; }
+@media (max-width: 600px) {
+  .hero { padding: 104px 16px 96px; }
+  .hero-to::before, .hero-to::after { width: 32px; }
+  .hero .corner-tl, .hero .corner-tr { top: 60px; }
+}
+
+/* ─── Section heads ─── */
+.sec-head .label { color: var(--gold-deep); }
+.dress-title { font-family: var(--font-script); font-weight: 400; font-size: clamp(54px, 9vw, 84px); line-height: 1.05; color: var(--gold); }
+.dress-sub { display: flex; flex-direction: column; align-items: center; gap: 4px; margin-top: 16px; font-family: var(--font-display); font-style: italic; font-size: clamp(22px, 3vw, 27px); color: var(--brown); }
+.dress-sub .label { font-size: 10.5px; }
+.dress-note { font-family: var(--font-display); font-style: italic; text-align: center; font-size: clamp(19px, 2.4vw, 22px); line-height: 1.6; color: var(--brown); }
+.attire-hl { color: var(--brown); font-weight: 600; }
+
+/* "A Gentle Reminder": a framed cartouche, like a calling card with clipped corners and a double gold rule */
+.dress-reminder {
+  position: relative; max-width: 470px; margin: 40px auto 8px; padding: 22px 30px 20px; text-align: center;
+  background: linear-gradient(180deg, #fffdf9, color-mix(in srgb, var(--blush) 10%, var(--paper)));
+  border: 1.5px solid var(--gold); border-radius: 22px;
+  box-shadow: inset 0 0 0 5px var(--paper), inset 0 0 0 6px color-mix(in srgb, var(--gold) 45%, transparent), 0 18px 36px -24px rgba(80, 50, 80, 0.5);
+}
+.dress-reminder::before, .dress-reminder::after {
+  content: ""; position: absolute; left: 50%; width: 11px; height: 11px; margin-left: -5.5px;
+  background: var(--gold); transform: rotate(45deg); box-shadow: 0 0 0 3px var(--ivory);
+}
+.dress-reminder::before { top: -6px; }
+.dress-reminder::after { bottom: -6px; }
+.dress-reminder-title { font-family: var(--font-display); font-style: italic; font-size: clamp(22px, 3vw, 26px); color: var(--brown); }
+.dress-reminder-text { margin-top: 2px; font-family: var(--font-display); font-style: italic; font-weight: 600; font-size: clamp(17px, 2.2vw, 20px); color: var(--gold-deep); }
+.motif-dot { box-shadow: 0 0 0 3px var(--paper), 0 0 0 4px color-mix(in srgb, var(--gold) 55%, transparent), 0 8px 16px -8px rgba(80, 50, 80, 0.45); }
+.motif-name { font-family: var(--font-label); letter-spacing: 0.14em; }
+
+/* ─── Cards: ornate double gold frames with softened, arched tops ─── */
+.invite-card, .letter, .sd-cal, .gift-card, .sage-card, .story-card {
+  border-color: color-mix(in srgb, var(--gold) 70%, transparent);
+}
+.invite-card, .sage-card { border-radius: 28px 28px 6px 6px; }
+.bg-sage .invite-card, .sage-card {
+  background: radial-gradient(ellipse 90% 70% at 50% 30%, #fffdf9, var(--paper));
+  box-shadow: inset 0 0 0 8px var(--paper), inset 0 0 0 9px color-mix(in srgb, var(--gold) 45%, transparent),
+    0 2px 4px rgba(60, 36, 60, 0.15), 0 36px 70px -34px rgba(50, 26, 50, 0.65);
+}
+
+/* the invitation section sits on the blush botanical frame on mauve (public/monogram/Blush Botanical Frame on Mauve.png) */
+.section.invite.bg-sage, .section.schedule-sec.bg-sage, .section.snap.bg-sage, .section.reminders.bg-sage { background: url("/images/invite-bg.webp") center / cover no-repeat, #8a6a88; }
+/* the invitation message: the celebrant's name over the occasion, then a short personal note */
+.invite-card .invite-mono { font-size: clamp(30px, 5vw, 40px); color: var(--gold); margin-bottom: 18px; }
+.invite-card .label { font-size: 11.5px; }
+.invite-eyebrow { letter-spacing: 0.24em; padding-left: 0.24em; color: var(--gold-deep); }
+.invite-celebrant { display: flex; flex-direction: column; align-items: center; margin: 10px 0 0; font-weight: 400; }
+.invite-name { font-family: var(--font-script); font-size: clamp(46px, 8vw, 68px); line-height: 1.25; color: var(--gold); padding: 0 0.1em; }
+.invite-name-img { width: min(420px, 86%); }
+.invite-divider { width: min(220px, 64%); margin: 22px auto 24px; }
+.invite-greeting { font-family: var(--font-display); font-style: italic; font-size: clamp(19px, 2.6vw, 22px); color: var(--brown); }
+.invite-text { max-width: 440px; margin: 12px auto 0; font-family: var(--font-display); font-style: italic; font-size: clamp(17px, 2.2vw, 19.5px); line-height: 1.75; color: var(--ink-soft); }
+.invite-closing { margin-top: 26px; font-family: var(--font-script); font-size: clamp(28px, 4.6vw, 36px); line-height: 1.2; color: var(--gold); }
+
+/* ─── The Regency band (.bg-sage): words over it in ivory and gilt ─── */
+.ws-seal { background: radial-gradient(circle at 34% 28%, #b693b6, #866386 55%, #684868); box-shadow: 0 0 0 3px rgba(128, 96, 128, 0.25), 0 3px 7px rgba(50, 26, 50, 0.35), inset 0 -2px 3px rgba(40, 20, 40, 0.35), inset 0 1px 2px rgba(255, 255, 255, 0.25); }
+.ws-dear { color: var(--brown); }
+.wishes .ws-text { color: var(--ink); }
+.ws-name { color: var(--brown); }
+.ws-from { color: var(--gold-deep); }
+
+/* ─── Save the Date & order of events ─── */
+.sd-day { font-weight: 400; color: var(--brown); }
+.sd-sprig { width: 92px; height: auto; color: var(--gold); }
+.savedate .sd-cal .day.target b { background: var(--brown); }
+.sd-heart { color: var(--blush); }
+.tl-label { font-family: var(--font-display); }
+.tl-step { font-family: var(--font-display); color: var(--gold); }
+
+/* ─── Butterflies in the garden palette: lavender and gilt ─── */
+.bf-sage .bf-s0 { stop-color: #f3ecf8; } .bf-sage .bf-s1 { stop-color: #cfbbe0; } .bf-sage .bf-s2 { stop-color: #a184bb; } .bf-sage .bf-s3 { stop-color: #5d4467; }
+.bf-sage .bf-fore, .bf-sage .bf-hind, .bf-sage .bf-vein { stroke: #5d4467; }
+.bf-sage .bf-eye { stroke: #5d4467; } .bf-sage .bf-pupil { fill: #b58a3a; }
+.bf-gold .bf-pupil { fill: #806080; }
+
+/* ─── Corners: a touch larger on wide screens, never over the words ─── */
+.section > .corner-md { width: clamp(120px, 24vw, 320px); }
+.section > .corner-sm, .invite-card .corner-sm, .sage-card .corner-sm { width: clamp(90px, 16vw, 180px); }
+@media (max-width: 600px) { .section > .corner-md { width: clamp(110px, 32vw, 170px); } }
+
+/* ─── The envelope ─── */
+/* the cover screen: big florals in the corners, an engraved title above the envelope, the date framed below */
+.cover { padding: clamp(20px, 4vh, 36px) 18px; }
+.cover::after { /* a fine double gold frame around the screen, inside the florals */
+  content: ""; position: absolute; inset: clamp(10px, 2.2vw, 22px); pointer-events: none; z-index: 0;
+  border: 1px solid color-mix(in srgb, var(--gold) 45%, transparent); border-radius: 22px 22px 4px 4px;
+  box-shadow: inset 0 0 0 5px transparent, inset 0 0 0 6px color-mix(in srgb, var(--gold) 20%, transparent);
+}
+/* the florals sit above the soft glow behind the words (never washed out) and stay at full strength */
+.cover-corners { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.cover-corners .corner { z-index: 0; }
+.cover-corners .corner-lg { width: clamp(195px, 55vw, 480px); }
+.cover-corners .corner-bl, .cover-corners .corner-br { width: clamp(185px, 51vw, 440px); }
+/* a soft ivory glow behind the title and the date, so the florals never crowd the words */
+.cover-head, .cover-when { position: relative; }
+.cover-head::before, .cover-when::before {
+  content: ""; position: absolute; inset: -18px -26px; z-index: -1; pointer-events: none;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--ivory) 88%, transparent), color-mix(in srgb, var(--ivory) 55%, transparent) 65%, transparent);
+}
+.cover-corners .corner-tl, .cover-corners .corner-tr { top: -4px; }
+.corner-img { image-rendering: auto; -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+.cover-corners .corner-tl { left: -4px; } .cover-corners .corner-tr { right: -4px; }
+.cover-corners .corner-bl { left: -4px; bottom: -4px; } .cover-corners .corner-br { right: -4px; bottom: -4px; }
+/* the florals step back as the envelope opens, leaving the card in the spotlight */
+.cover-corners { transition: opacity 0.9s var(--ease); }
+.cover-corners .corner-sway { animation: none; transform: none; } /* held still: perfectly crisp */
+/* once the envelope opens they step behind the card, still at full strength */
+.cover:not(.is-closed) .cover-corners { z-index: 0; }
+.cover.is-leaving .cover-corners { opacity: 0; }
+
+.cover-scene { gap: clamp(16px, 3.2vh, 30px); max-width: 520px; }
+.cover-head { display: flex; flex-direction: column; align-items: center; padding: 0 12px; }
+.cover-dear { font-size: clamp(19px, 4.6vw, 23px); margin-bottom: 6px; }
+.cover .cover-eyebrow {
+  margin: 0 0 clamp(6px, 1.2vh, 10px); padding-left: 0.22em;
+  font-size: clamp(10.5px, 2.9vw, 13px); font-weight: 600; letter-spacing: 0.22em; line-height: 1.5; color: var(--gold-deep);
+}
+.cover-heading {
+  font-family: var(--font-display); font-style: italic; font-weight: 500; line-height: 1.2;
+  font-size: clamp(21px, 5.8vw, 31px); color: var(--brown);
+}
+.cover-heading span { display: block; margin-top: 2px; font-size: 0.68em; }
+.cover-names { font-family: var(--font-script); font-weight: 400; color: var(--gold); font-size: clamp(50px, 14vw, 76px); }
+.cover-name-img { width: min(440px, 76vw); margin-top: clamp(2px, 0.8vh, 8px); }
+.cover-occasion {
+  margin-top: clamp(-10px, -1.2vh, -4px); font-family: var(--font-script); line-height: 1.05;
+  font-size: clamp(40px, 11.5vw, 62px); color: var(--brown);
+}
+.cover-occasion b, .hero-occasion b { font-weight: 400; }
+.cover-occasion sup, .hero-occasion sup { font-size: 0.42em; vertical-align: 0.95em; margin: 0 0.06em 0 0.02em; }
+
+/* the envelope a little narrower, so the title and the date both have room */
+.env { width: min(400px, 78vw, calc((100svh - 430px) * 1.5)); min-width: 210px; }
+
+.cover-foot { display: flex; flex-direction: column; align-items: center; }
+.cover-when { display: flex; flex-direction: column; align-items: center; }
+.cover-flourish { width: clamp(120px, 34vw, 170px); margin-bottom: clamp(8px, 1.4vh, 12px); }
+.cover .cover-weekday { padding-left: 0.3em; font-size: clamp(10px, 2.7vw, 12px); font-weight: 600; letter-spacing: 0.3em; color: var(--gold-deep); }
+.cover .cover-date {
+  margin-top: 2px; padding-left: 0.1em; font-family: var(--font-label); font-weight: 600;
+  font-size: clamp(19px, 5.4vw, 26px); letter-spacing: 0.1em; line-height: 1.2; color: var(--brown);
+}
+.cover-time { margin-top: 3px; font-family: var(--font-label); font-weight: 500; font-size: clamp(12px, 3.3vw, 15px); letter-spacing: 0.14em; color: var(--brown); }
+.cover .cover-btn { margin-top: clamp(14px, 2.4vh, 22px); min-height: 50px; padding: 0 34px; font-size: 12px; letter-spacing: 0.24em; }
+.cover .cover-count { margin-top: 10px; font-family: var(--font-display); font-style: italic; text-transform: none; letter-spacing: 0.02em; font-size: clamp(15px, 3.8vw, 17px); color: var(--wine); }
+
+/* short phones: tighten everything a step */
+@media (max-height: 700px) {
+  .cover-scene { gap: 12px; }
+  .cover-heading { font-size: 19px; }
+  .cover-name-img { width: min(360px, 66vw); }
+  .cover-occasion { font-size: 36px; }
+  .cover .cover-date { font-size: 18px; }
+  .cover-flourish { margin-bottom: 4px; }
+  .cover .cover-btn { margin-top: 10px; min-height: 44px; }
+  .env { width: min(360px, 74vw, calc((100svh - 380px) * 1.5)); }
+  .cover-corners .corner-lg { width: clamp(145px, 40vw, 330px); }
+  .cover-corners .corner-bl, .cover-corners .corner-br { width: clamp(145px, 40vw, 330px); }
+  .cover-scene { padding-top: 14px; }
+}
+/* the ivory envelope with gold folds */
+.cover { --env-side: color-mix(in srgb, var(--ivory) 80%, var(--cream)); --env-in: #e9def0; }
+.env-paper path, .env-paper rect { stroke: color-mix(in srgb, var(--gold) 60%, transparent); }
+.env-front { filter: drop-shadow(0 22px 24px rgba(80, 50, 80, 0.16)); }
+/* the rose wax seal with its ribbon, in its own 3 : 2 proportions */
+.env-seal.has-art { width: clamp(118px, 40cqw, 176px); aspect-ratio: 3 / 2; top: 61%; }
+.env-seal-half { object-fit: contain; filter: drop-shadow(0 3px 4px rgba(60, 30, 50, 0.3)); }
+/* the card inside, set like the printed invitation */
+.env-card { border-radius: 4cqw 4cqw 0 0; box-shadow: inset 0 0 0 1.8cqw var(--paper), inset 0 0 0 calc(1.8cqw + 1px) color-mix(in srgb, var(--gold) 55%, transparent), 0 2px 6px rgba(80, 50, 80, 0.1), 0 18px 34px -22px rgba(80, 50, 80, 0.35); }
+.env-card-in { padding-top: 7cqw; }
+.env-card .env-card-mono { font-size: clamp(14px, 4.6cqw, 22px); color: var(--gold); margin-bottom: 2cqw; }
+.env-card .env-card-eyebrow { margin-bottom: 0.6cqw; color: var(--gold-deep); font-size: clamp(8.5px, 2.5cqw, 11px); letter-spacing: 0.18em; padding-left: 0.18em; }
+.env-card-invited { font-family: var(--font-label); font-style: normal; font-size: clamp(8.5px, 2.4cqw, 10.5px); letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold-deep); line-height: 1.2; }
+.env-card-heading { margin-top: 0.8cqw; font-family: var(--font-display); font-style: italic; font-weight: 500; font-size: clamp(14px, 4.6cqw, 20px); line-height: 1.15; color: var(--brown); }
+.env-card-of { font-family: var(--font-display); font-style: italic; font-size: clamp(11px, 3.2cqw, 14px); line-height: 1.1; color: var(--brown); }
+.env-card-name-img { width: 66cqw; margin: 0.6cqw 0 0; }
+.env-card-names { font-family: var(--font-script); font-weight: 400; color: var(--gold); }
+.env-card-occasion { margin-top: -1cqw; font-family: var(--font-script); font-size: clamp(20px, 7.4cqw, 32px); line-height: 1.1; color: var(--brown); }
+.env-card .env-card-divider { width: 40cqw; margin: 1.6cqw auto 1.4cqw; }
+.env-card .env-card-date { font-weight: 600; letter-spacing: 0.14em; padding-left: 0.14em; }
+.env-card-time { font-family: var(--font-label); font-size: clamp(9px, 2.7cqw, 12px); letter-spacing: 0.12em; color: var(--brown); }
+.env-card-flourish { width: 30cqw; margin: 1.4cqw auto 1cqw; }
+.env-card-venue { margin-top: 0; font-family: var(--font-display); font-weight: 500; font-size: clamp(13px, 4cqw, 18px); color: var(--brown); line-height: 1.2; }
+.env-card .env-card-place { margin-top: 0.4cqw; font-size: clamp(7.5px, 2.2cqw, 10px); letter-spacing: 0.14em; color: var(--ink-soft); }
+.env-card-closing { margin-top: 2.6cqw; font-size: clamp(13px, 3.9cqw, 17px); color: var(--brown); }
+/* light from the seal in gilt and rose */
+.mote { background: radial-gradient(circle, #fffbe8 0%, #f0d9a0 34%, rgba(214, 176, 90, 0) 72%); }
+
+/* ─── Footer ─── */
+.footer-names { font-family: var(--font-script); font-weight: 400; }
+.footer-occasion { margin-top: 4px; font-family: var(--font-display); font-style: italic; font-size: 19px; color: var(--gold-soft); }
+.footer-thanks { font-family: var(--font-display); font-style: italic; }
+
+/* ─── Thank you ─── */
+.thanks-names { font-family: var(--font-script); font-weight: 400; color: var(--gold); }
+
+/* ─── The manor garden by the lake (public/images/Dreamy Manor Garden Terrace by the Lake.png), pre-blurred into
+   public/images/manor-blur.webp, behind the cover and the hero under an ivory veil: a dreamy garden, calm words ─── */
+.cover {
+  background:
+    radial-gradient(ellipse 62% 50% at 50% 50%, color-mix(in srgb, var(--ivory) 86%, transparent) 0%, color-mix(in srgb, var(--ivory) 52%, transparent) 70%, color-mix(in srgb, var(--ivory) 30%, transparent) 100%),
+    linear-gradient(180deg, color-mix(in srgb, var(--ivory) 35%, transparent), color-mix(in srgb, var(--lavender) 12%, transparent)),
+    url("/images/manor-blur.webp") center / cover no-repeat,
+    var(--leaf-cream);
+}
+.hero.bg-leaf {
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--ivory) 30%, transparent) 0, transparent 120px, transparent calc(100% - 120px), var(--ivory) 100%),
+    radial-gradient(ellipse 60% 55% at 50% 48%, color-mix(in srgb, var(--paper) 92%, transparent) 0%, color-mix(in srgb, var(--ivory) 70%, transparent) 60%, color-mix(in srgb, var(--ivory) 42%, transparent) 100%),
+    url("/images/manor-blur.webp") center / cover no-repeat,
+    var(--leaf-cream);
+}
+
+/* "The Celebration" (When & Where) on the same blurred manor garden as the cover, under an ivory veil */
+.section.bg-manor {
+  background:
+    linear-gradient(180deg, var(--ivory) 0, transparent 90px, transparent calc(100% - 90px), var(--ivory) 100%),
+    radial-gradient(ellipse 70% 60% at 50% 50%, color-mix(in srgb, var(--paper) 80%, transparent) 0%, color-mix(in srgb, var(--ivory) 55%, transparent) 70%, color-mix(in srgb, var(--ivory) 35%, transparent) 100%),
+    url("/images/manor-blur.webp") center / cover no-repeat,
+    var(--leaf-cream);
+}
+
+/* tall phones: the title starts just below the big top florals, so no flower touches the words */
+@media (max-width: 480px) and (min-height: 701px) {
+  .cover-scene { padding-top: 46px; }
+  .cover .cover-eyebrow { letter-spacing: 0.18em; padding-left: 0.18em; }
+}
+
+/* ─── The opened envelope: sits higher, and the card is drawn further out, so every line of the card (down to
+   "With love, we await your company") clears the pocket. Overrides the geometry in styles/envelope.css. ─── */
+.cover.is-rising .env, .cover.is-ready .env, .cover.is-leaving .env { transform: translateY(50%); }
+.cover.is-rising .env-card, .cover.is-ready .env-card { transform: translateY(-79.5%); }
+.cover.is-ready .env-card:hover { transform: translateY(calc(-79.5% - 5px)); }
+.cover.is-leaving .env-card { transform: translateY(-68.5%) scale(1.06); }
+.cover.is-leaving .env-seal { transform: translate(-50%, calc(-50% + 10cqw)); }
+/* "View Invitation" sits a little closer under the envelope */
+.env-next { top: calc(100% + clamp(14px, 2.6vh, 24px)); }
+
+/* ─── "80th Birthday" calligraphy artwork (CoupleName.tsx → Occasion): a mask in dusty purple, like the card ─── */
+.occasion-art {
+  display: block; aspect-ratio: 1200 / 400; margin-inline: auto;
+  background: linear-gradient(180deg, #957395 0%, var(--brown) 55%, #694a69 100%);
+  -webkit-mask: center / contain no-repeat; mask: center / contain no-repeat;
+}
+.hero-occasion.occasion-art { width: min(500px, 74vw); margin-top: clamp(4px, 1vw, 10px); }
+.invite-occasion.occasion-art { width: min(300px, 64%); margin-top: 2px; }
+.env-card .env-card-occasion.occasion-art { width: 52cqw; margin: 1cqw auto 0; }
+
+/* ─── The card inside the envelope: fine stationery ───
+   Warm laid paper with a faint grain, a gilt edge, an arched top and a double gold frame inside it. */
+.env-card {
+  border-radius: 7cqw 7cqw 1.2cqw 1.2cqw;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .4 0 0 0 0 .28 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse 120% 70% at 50% 18%, #fffefa 0%, #fdf7ec 55%, #f6ecdb 100%);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--gold) 85%, #fff),           /* gilt edge */
+    0 0 0 2.5px color-mix(in srgb, var(--gold-soft) 70%, transparent),
+    0 2px 6px rgba(80, 50, 80, 0.12), 0 22px 40px -22px rgba(80, 50, 80, 0.45);
+}
+/* the double gold frame inside the edge, following the arch */
+.env-card::before, .env-card::after { content: ""; position: absolute; pointer-events: none; z-index: 0; }
+.env-card::before { inset: 2.6cqw 2.6cqw 0; border: 1px solid color-mix(in srgb, var(--gold) 62%, transparent); border-bottom: 0; border-radius: 5.4cqw 5.4cqw 0 0; }
+.env-card::after { inset: 3.8cqw 3.8cqw 0; border: 0.5px solid color-mix(in srgb, var(--gold) 34%, transparent); border-bottom: 0; border-radius: 4.4cqw 4.4cqw 0 0; }
+.env-card .corner { z-index: 1; }
+.env-card-in { z-index: 2; padding: 9cqw 7cqw 0; }
+.env-card-in > * { text-shadow: 0 1px 0 rgba(255, 253, 246, 0.8); }
+.env-card .env-card-mono { margin-bottom: 1.6cqw; }
+.env-card-heading { margin-top: 1.2cqw; }
+.env-card .env-card-divider { width: 44cqw; margin: 2.2cqw auto 1.8cqw; }
+.env-card-closing { margin-top: 3cqw; font-family: var(--font-display); font-style: italic; }
+/* tighter card rhythm so the closing line always clears the pocket; brighter paper */
+.env-card { background-color: #fffdf8; }
+.env-card {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .4 0 0 0 0 .28 0 0 0 .045 0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse 120% 80% at 50% 20%, #fffffc 0%, #fffaf2 60%, #fbf3e6 100%);
+}
+.env-card-in { padding-top: 7.6cqw; }
+.env-card .env-card-mono { margin-bottom: 1cqw; }
+.env-card .env-card-occasion.occasion-art { width: 44cqw; margin-top: 0.4cqw; }
+.env-card .env-card-divider { margin: 1.4cqw auto 1.2cqw; }
+.env-card-flourish { margin: 1cqw auto 0.8cqw; }
+.env-card-closing { margin-top: 2cqw; max-width: 86cqw; font-size: clamp(11.5px, 3.6cqw, 16px); line-height: 1.25; }
+
+/* ─── The card's paper, square: a gilt edge, a double gold rule and engraved filigree in each corner ─── */
+.env-card { border-radius: 0; }
+.env-card::before {
+  inset: 2.4cqw 2.4cqw 0; border-radius: 0;
+  border: 1px solid color-mix(in srgb, var(--gold) 70%, transparent); border-bottom: 0;
+  box-shadow: inset 0 0 0 2px #fffdf8, inset 0 0 0 2.6px color-mix(in srgb, var(--gold) 38%, transparent);
+}
+.env-card::after {
+  inset: 3.6cqw 3.6cqw auto; height: calc(100% - 3.6cqw); border: 0; border-radius: 0;
+  --orn: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Cg fill='none' stroke='%23b58a3a' stroke-width='1.1' stroke-linecap='round'%3E%3Cpath d='M3 57V12Q3 3 12 3h45'/%3E%3Cpath d='M9 50V16q0-7 7-7h34' stroke-width='.6' stroke-opacity='.7'/%3E%3Cpath d='M16 16c6-1 9 2 8 6-1 3-5 3-5 0 0-2 2-2 3-1'/%3E%3Cpath d='M16 16c-1 6 2 9 6 8 3-1 3-5 0-5-2 0-2 2-1 3'/%3E%3Cpath d='M24 9c4 2 8 2 12 0M9 24c2 4 2 8 0 12' stroke-width='.8'/%3E%3C/g%3E%3Ccircle cx='16' cy='16' r='1.8' fill='%23b58a3a'/%3E%3Ccircle cx='42' cy='9' r='1' fill='%23b58a3a'/%3E%3Ccircle cx='9' cy='42' r='1' fill='%23b58a3a'/%3E%3C/svg%3E");
+  background:
+    var(--orn) left top / 11cqw 11cqw no-repeat;
+}
+/* the top-right filigree: a mirrored copy */
+.env-card-in::before {
+  content: ""; position: absolute; top: -4cqw; right: 3.6cqw; width: 11cqw; height: 11cqw; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Cg fill='none' stroke='%23b58a3a' stroke-width='1.1' stroke-linecap='round'%3E%3Cpath d='M3 57V12Q3 3 12 3h45'/%3E%3Cpath d='M9 50V16q0-7 7-7h34' stroke-width='.6' stroke-opacity='.7'/%3E%3Cpath d='M16 16c6-1 9 2 8 6-1 3-5 3-5 0 0-2 2-2 3-1'/%3E%3Cpath d='M16 16c-1 6 2 9 6 8 3-1 3-5 0-5-2 0-2 2-1 3'/%3E%3Cpath d='M24 9c4 2 8 2 12 0M9 24c2 4 2 8 0 12' stroke-width='.8'/%3E%3C/g%3E%3Ccircle cx='16' cy='16' r='1.8' fill='%23b58a3a'/%3E%3Ccircle cx='42' cy='9' r='1' fill='%23b58a3a'/%3E%3Ccircle cx='9' cy='42' r='1' fill='%23b58a3a'/%3E%3C/svg%3E") center / contain no-repeat; transform: scaleX(-1);
+}
+.env-card-in { position: relative; }
+.env-card-in::before { right: 3.6cqw; top: 3.6cqw; }
+/* a faint watermark of the cameo in the middle of the paper */
+.env-card-in::after {
+  content: ""; position: absolute; left: 50%; top: 38%; width: 62cqw; aspect-ratio: 2 / 1; transform: translate(-50%, -50%);
+  z-index: -1; pointer-events: none; opacity: 0.05; background: var(--gold);
+  -webkit-mask: url("/monogram/monogram.webp") center / contain no-repeat; mask: url("/monogram/monogram.webp") center / contain no-repeat;
+}
+/* hide the floral corners on the card itself: the filigree frames it now, cleaner and more like engraved stationery */
+.env-card > .corner { display: none; }
+/* short phones: draw the card a touch further out, so the closing line clears the pocket */
+@media (max-height: 760px) {
+  .cover.is-rising .env-card, .cover.is-ready .env-card { transform: translateY(-83%); }
+  .cover.is-ready .env-card:hover { transform: translateY(calc(-83% - 5px)); }
+  .cover.is-rising .env, .cover.is-ready .env, .cover.is-leaving .env { transform: translateY(54%); }
+}
+
+/* ─── Hero, refined: the weekday over the date, a compact countdown, a gold scroll cue ─── */
+.hero .hero-weekday { margin-bottom: 2px; padding-left: 0.3em; font-size: clamp(10.5px, 1.6vw, 13px); font-weight: 600; letter-spacing: 0.3em; color: var(--gold-deep); }
+.hero .hero-date { font-size: clamp(22px, 3.6vw, 32px); }
+.hero .hero-venue { margin-top: 14px; }
+
+/* the countdown: a simple, compact centred row — four numbers with small labels, hairline dividers */
+.hero-count { width: fit-content; max-width: 100%; margin: clamp(22px, 3.4vw, 30px) auto 0; }
+.hero .countdown { display: flex; justify-content: center; gap: 0; max-width: none; margin: 0 auto; border: 0; }
+.hero .unit { min-width: clamp(58px, 12vw, 76px); padding: 0 clamp(8px, 1.8vw, 14px); background: none; border: 0; box-shadow: none; border-radius: 0; }
+.hero .unit + .unit { border-left: 1px solid color-mix(in srgb, var(--gold) 45%, transparent); }
+.hero .num { font-family: var(--font-display); font-weight: 400; font-size: clamp(26px, 5vw, 36px); line-height: 1; color: var(--brown); }
+.hero .lbl { margin-top: 6px; font-family: var(--font-label); font-weight: 600; font-size: clamp(8px, 1.3vw, 9.5px); letter-spacing: 0.18em; padding-left: 0.18em; color: var(--gold-deep); }
+.hero-today { font-family: var(--font-script); font-size: clamp(40px, 7vw, 60px); color: var(--brown); }
+.hero .hero-btn { margin-top: clamp(30px, 4.6vw, 40px); }
+
+/* the scroll cue: a gilt chevron that drifts down */
+.hero .hero-scroll { bottom: clamp(26px, 4.4vw, 44px); gap: 4px; z-index: 2; }
+.hero .hero-scroll .hero-scroll-text { font-weight: 600; }
+.hero-scroll-chev { width: 18px; height: 11px; fill: none; stroke: var(--gold); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; animation: chevDrift 2.2s ease-in-out infinite; }
+@keyframes chevDrift { 0%, 100% { transform: translateY(0); opacity: 0.55; } 50% { transform: translateY(5px); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .hero-scroll-chev { animation: none; } }
+@media (max-width: 600px) {
+  .hero .unit { min-width: 0; padding: 0 10px; }
+  .hero .lbl { letter-spacing: 0.12em; padding-left: 0.12em; }
+  .hero { padding-bottom: 120px; }
+}
+
+/* ─── Love Notes on the blurred manor garden: a dark, readable heading, and each wish an ivory card in the
+   invitation's own style — arched top, double gold frame, gold sprig, mauve seal ─── */
+.section.wishes .wishes-head::before { display: none; }
+.section.wishes .wishes-head .label { color: var(--gold-deep); font-weight: 600; text-shadow: none; }
+.section.wishes .wishes-head .label::before, .section.wishes .wishes-head .label::after { filter: none; }
+.section.wishes .wishes-head .title { color: var(--brown); text-shadow: 0 1px 0 rgba(255, 252, 245, 0.7); }
+.section.wishes .wishes-head .title em { color: var(--gold); }
+.section.wishes .wishes-head .divider { color: var(--gold); }
+.section.wishes .wishes-count { margin-top: 12px; color: var(--brown); opacity: 1; text-shadow: none; font-family: var(--font-display); font-size: 17px; }
+.section.wishes .ws-card {
+  border-radius: 3px; border: 1px solid color-mix(in srgb, var(--gold) 60%, transparent);
+  background: radial-gradient(ellipse 100% 70% at 50% 20%, #fffdf9, var(--paper));
+  box-shadow: inset 0 0 0 8px var(--paper), inset 0 0 0 9px color-mix(in srgb, var(--gold) 38%, transparent),
+    0 2px 4px rgba(60, 36, 60, 0.12), 0 30px 50px -28px rgba(60, 30, 60, 0.55);
+}
+.section.wishes .ws-d2 { filter: brightness(0.95); }
+.section.wishes .ws-card.is-drag { box-shadow: inset 0 0 0 8px var(--paper), inset 0 0 0 9px color-mix(in srgb, var(--gold) 50%, transparent), 0 40px 60px -26px rgba(60, 30, 60, 0.6); }
+.section.wishes .ws-bar { top: 20px; background: color-mix(in srgb, var(--gold) 18%, transparent); }
+.section.wishes .ws-from { margin-bottom: 14px; color: var(--gold-deep); font-weight: 600; }
+.section.wishes .ws-sprig { fill: color-mix(in srgb, var(--gold) 30%, transparent); stroke: var(--gold); }
+.section.wishes .ws-dear { color: var(--brown); }
+.section.wishes .ws-text { color: var(--ink); }
+.section.wishes .ws-sign { border-top-color: color-mix(in srgb, var(--gold) 30%, transparent); }
+.section.wishes .ws-love { color: var(--ink-soft); }
+.section.wishes .ws-name { font-family: var(--font-display); font-style: italic; font-weight: 500; font-size: 24px; color: var(--brown); }
+.section.wishes .ws-edge { border-color: color-mix(in srgb, var(--gold) 55%, transparent); box-shadow: 0 6px 14px -6px rgba(60, 30, 60, 0.45); }
+.section.wishes .wishes-cta { color: var(--ivory); border-color: var(--brown); background: var(--brown); }
+.section.wishes .wishes-cta:hover { background: var(--wine); color: var(--ivory); }
+.section.wishes .wish-tip { color: var(--ink-soft); }
+.section.wishes .ws-dots i { background: color-mix(in srgb, var(--brown) 25%, transparent); }
+.section.wishes .ws-dots i.on { background: var(--gold); }
+.section.wishes .wish-nav > button:not(.btn) { border-color: color-mix(in srgb, var(--gold) 55%, transparent); background: rgba(255, 252, 245, 0.7); }
+.section.wishes .wish-nav svg { stroke: var(--brown); }
+
+/* ─── Gentle Reminders on the blush botanical band: each question a framed ivory row with its number on a gold
+   medallion and a gold-ringed plus; the open one is lit with a soft blush and a gold edge (fonts unchanged) ─── */
+.reminders .faq { display: flex; flex-direction: column; gap: 10px; border-top: 0; }
+.reminders .faq-item { border: 1px solid color-mix(in srgb, var(--gold) 38%, transparent); border-radius: 4px; background: #fffdf9;
+  box-shadow: 0 10px 20px -18px rgba(60, 30, 60, 0.6); transition: border-color 0.4s, background 0.4s, box-shadow 0.4s; }
+.reminders .faq-item[data-open] { border-color: color-mix(in srgb, var(--gold) 70%, transparent);
+  background: linear-gradient(180deg, #fffdf9, color-mix(in srgb, var(--blush) 14%, #fffdf9));
+  box-shadow: inset 3px 0 0 var(--gold), 0 14px 26px -18px rgba(60, 30, 60, 0.6); }
+.reminders .faq-q { grid-template-columns: 34px 1fr 26px; gap: 14px; padding: 14px 16px; }
+.reminders .faq-num { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--gold);
+  background: var(--paper); box-shadow: inset 0 0 0 2px var(--paper), inset 0 0 0 3px color-mix(in srgb, var(--gold) 35%, transparent); color: var(--gold-deep); }
+.reminders [data-open] .faq-num { background: var(--brown); border-color: var(--brown); box-shadow: none; color: var(--ivory); }
+.reminders .faq-icon { width: 26px; height: 26px; border-radius: 50%; border: 1px solid color-mix(in srgb, var(--gold) 60%, transparent); }
+.reminders .faq-icon::before, .reminders .faq-icon::after { left: 7px; top: 12px; width: 10px; }
+.reminders .faq-a-in p { padding: 0 20px 18px 64px; }
+@media (max-width: 600px) {
+  .reminders .faq-q { grid-template-columns: 30px 1fr 24px; gap: 12px; padding: 12px 12px; }
+  .reminders .faq-num { width: 30px; height: 30px; }
+  .reminders .faq-icon { width: 24px; height: 24px; }
+  .reminders .faq-icon::before, .reminders .faq-icon::after { left: 6px; top: 11px; }
+  .reminders .faq-a-in p { padding: 0 14px 16px 54px; }
+}

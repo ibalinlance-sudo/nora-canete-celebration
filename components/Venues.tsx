@@ -106,6 +106,12 @@ function Venue({ v, i }: { v: VenueInfo; i: number }) {
             {v.address}
           </p>
         )}
+        {v.website && (
+          <a className="venue-site" href={v.website} target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" aria-hidden><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3Z" /></svg>
+            {v.website.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")}
+          </a>
+        )}
         {v.mapUrl && (
           <div className="venue-way">
             <a className="btn btn-sm venue-go" href={v.mapUrl} target="_blank" rel="noopener noreferrer">
@@ -133,12 +139,12 @@ export default function Venues() {
 
   return (
     <>
-    <section id="details" className="section bg-ivory">
+    <section id="details" className="section bg-ivory bg-manor">
       <Bubbles seed={2} />
       <div className="container">
         <header className="sec-head reveal">
-          <p className="label">The Wedding Day</p>
-          <h2 className="title">Ceremony <em>&amp;</em> Reception</h2>
+          <p className="label">When &amp; Where</p>
+          <h2 className="title">The <em>Celebration</em></h2>
           <Divider />
         </header>
 
@@ -149,14 +155,13 @@ export default function Venues() {
       </div>
     </section>
 
-    {/* the order of the day, on its own band of sage leaves */}
+    {/* the order of the day, on the blush botanical band */}
     {wedding.schedule.length > 0 && (
       <section id="order-of-the-day" className="section schedule-sec bg-sage">
         <div className="sage-card schedule reveal reveal-zoom">
-          <Corners at={["tr", "bl"]} size="sm" drift={0} />
           <header className="sec-head">
-            <p className="label">Our Celebration</p>
-            <h2 className="title">Order of the <em>Day</em></h2>
+            <p className="label">The Afternoon</p>
+            <h2 className="title">Order of <em>Events</em></h2>
             <Divider />
           </header>
           <Timeline items={wedding.schedule} />

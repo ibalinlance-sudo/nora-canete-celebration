@@ -69,7 +69,10 @@
 .venue-time { font-family: var(--font-label); font-size: 11.5px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ink-soft); }
 .venue-addr { display: inline-flex; align-items: flex-start; gap: 8px; margin-top: 8px; font-size: 18px; line-height: 1.45; color: var(--ink-soft); text-align: left; }
 .venue-addr svg { flex: none; width: 17px; height: 17px; margin-top: 4px; fill: none; stroke: var(--gold); stroke-width: 1.4; }
-.venue-way { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 18px 26px; margin-top: 26px; }
+.venue-site { display: flex; width: fit-content; align-items: center; gap: 8px; margin: 8px auto 0; font-family: var(--font-label); font-size: 13px; letter-spacing: 0.08em; color: var(--brown); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--gold) 60%, transparent); text-underline-offset: 4px; }
+.venue-site:hover { color: var(--gold-deep); }
+.venue-site svg { flex: none; width: 16px; height: 16px; fill: none; stroke: var(--gold); stroke-width: 1.4; }
+.venue-way {display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 18px 26px; margin-top: 26px; }
 .venue-go svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.4; }
 .venues .venue-scan { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 13px; font-style: italic; color: var(--muted); }
 .venues .venue-qr { width: 84px; height: 84px; padding: 4px; background: #fff; border: 1px solid var(--line-soft); color: var(--brown); }
@@ -91,20 +94,32 @@
 
 /* ─── Dress Code ─── */
 .dress-sub { margin-top: 18px; font-family: var(--font-display); font-style: italic; font-size: 23px; color: var(--wine); }
-/* the attire illustration: small and centred in a light arch, the palette just below it */
-.dress-guide { position: relative; width: min(270px, 72vw); margin: 0 auto 26px; padding: 22px 14px 12px; isolation: isolate; }
-.dress-arch {
-  position: absolute; inset: 0; z-index: -1; border-radius: 999px 999px 4px 4px;
-  background: radial-gradient(ellipse 80% 60% at 50% 40%, var(--paper), color-mix(in srgb, var(--gold-soft) 30%, var(--paper)));
-  border: 1px solid color-mix(in srgb, var(--gold) 35%, transparent);
-}
-.dress-guide img { position: relative; display: block; width: 100%; height: auto; margin: 0 auto; filter: drop-shadow(0 10px 10px rgba(52, 58, 46, 0.14)); }
+/* the attire illustration: straight on the page, wide, with a soft shadow on the ground under the figures */
+.dress-guide { position: relative; width: min(820px, 100%); margin: 8px auto 34px; isolation: isolate; }
+.dress-guide::after { content: ""; position: absolute; z-index: -1; left: 8%; right: 8%; bottom: -4px; height: 26px; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(80, 50, 80, 0.22), transparent); }
+.dress-guide img { display: block; width: 100%; height: auto; }
+
+/* the colour palette: plain tall panels side by side, each colour's name set vertically */
+.silks { list-style: none; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: clamp(6px, 1.4vw, 10px); width: min(560px, 100%);
+  height: clamp(200px, 44vw, 280px); margin: 0 auto; padding: 0; }
+.silk { display: flex; align-items: flex-end; justify-content: center; padding-bottom: clamp(14px, 3vw, 22px); background: var(--c); border-radius: 3px;
+  box-shadow: inset 0 0 0 1px rgba(60, 30, 50, 0.06); }
+.silk-name { writing-mode: vertical-rl; transform: rotate(180deg); font-family: var(--font-label); font-weight: 600; font-size: clamp(9.5px, 1.7vw, 12px);
+  letter-spacing: 0.26em; text-transform: uppercase; color: #fffaf3; }
+.silk-light .silk-name { color: var(--brown); }
+.silks-cap { margin-bottom: 14px; text-align: center; font-size: 11px; letter-spacing: 0.3em; padding-left: 0.3em; color: var(--gold-deep); }
+
+/* the dress code's florals sit still in all four corners */
+.corner-still { transform: none; will-change: auto; }
+.corner-still .corner-sway { animation: none; }
+.dress > .corner-lg, .entourage > .corner-lg { width: clamp(150px, 34vw, 380px); }
 .dress-kind { margin-bottom: 14px; text-align: center; font-family: var(--font-label); font-size: 12px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--brown); padding-left: 0.3em; }
 .motif { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px 22px; }
 .motif-item { display: flex; flex-direction: column; align-items: center; gap: 8px; }
 .motif-dot { width: 34px; height: 34px; border-radius: 50%; box-shadow: 0 0 0 1px var(--line), 0 0 0 4px var(--paper), 0 0 0 5px var(--line-soft); }
 .motif-name { font-family: var(--font-display); font-style: italic; font-size: 16px; color: var(--ink-soft); }
-.dress-note { max-width: 460px; margin: 22px auto 0; text-align: center; color: var(--ink-soft); }
+.dress-note { max-width: 520px; margin: 26px auto 0; font-family: var(--font-display); font-style: italic; font-size: clamp(17px, 2.2vw, 19px); line-height: 1.7; text-align: center; color: var(--ink-soft); }
 .attire-hl { font-weight: 500; color: var(--brown); }
 .acc { margin-top: 44px; border-top: 1px solid var(--line); }
 .acc-item { border-bottom: 1px solid var(--line); }
@@ -144,6 +159,23 @@
 .ent-trio { display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px 20px; }
 @media (min-width: 760px) { .ent-n3 { grid-template-columns: repeat(3, 1fr); } }
 .ent-part { display: block; font-family: var(--font-label); font-size: 9.5px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
+
+/* the entourage card on the blurred manor garden */
+.ent-card { max-width: 860px; padding: clamp(46px, 7vw, 72px) clamp(20px, 5vw, 56px); }
+.ent-card .ent-head { margin-bottom: clamp(30px, 5vw, 44px); }
+.ent-card .ent-row:last-child { margin-bottom: 0; }
+
+/* your own roles (8 Candles, 8 Roses): side by side on wide screens, stacked on phones; names one per line */
+.ent-groups { display: grid; grid-template-columns: 1fr; gap: clamp(34px, 6vw, 48px); }
+@media (min-width: 760px) { .ent-groups { grid-template-columns: repeat(2, 1fr); gap: 0 clamp(28px, 5vw, 56px); } }
+.ent-group { text-align: center; }
+.ent-group-title { font-family: var(--font-script); font-weight: 400; font-size: clamp(38px, 6vw, 50px); line-height: 1.1; color: var(--gold); }
+.ent-group-rule { display: block; position: relative; width: 120px; height: 1px; margin: 10px auto 14px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent); }
+.ent-group-rule::after { content: ""; position: absolute; left: 50%; top: 50%; width: 6px; height: 6px; margin: -3px 0 0 -3px; background: var(--gold); transform: rotate(45deg); }
+.ent-list { list-style: none; margin: 0 auto; padding: 0; max-width: 340px; }
+.ent-list li { padding: 9px 4px; font-family: var(--font-display); font-size: clamp(17px, 2.2vw, 19px); line-height: 1.35; color: var(--brown); letter-spacing: 0.01em; }
+.ent-list li + li { border-top: 1px solid color-mix(in srgb, var(--gold) 22%, transparent); }
 
 /* ─── Personal letter (?to=…) ─── */
 .letter-sec { background: var(--ivory); padding-top: calc(var(--sec-pad) + 20px); }
@@ -239,3 +271,11 @@
 .footer-thanks { font-family: var(--font-display); font-style: italic; font-size: 19px; color: color-mix(in srgb, var(--ivory) 86%, transparent); }
 .footer-love { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 14px; margin-top: 10px; font-family: var(--font-label); font-size: 10px; letter-spacing: 0.24em; text-transform: uppercase; }
 .footer-love i { display: block; width: 3px; height: 3px; border-radius: 50%; background: var(--gold-soft); }
+
+/* the footer's title: the gilded name artwork over the "80th Birthday" calligraphy, lit in soft gold on the mauve */
+.footer-names-art { display: flex; flex-direction: column; align-items: center; margin-top: 14px; }
+.footer .footer-name-img { width: min(440px, 82vw); background: linear-gradient(180deg, #fff6df 0%, #f3dfae 45%, var(--gold-soft) 70%, #d9b673 100%); filter: drop-shadow(0 1px 0 rgba(60, 30, 60, 0.35)) drop-shadow(0 3px 10px rgba(30, 14, 30, 0.3)); }
+.footer .footer-occasion-art { width: min(300px, 60vw); margin-top: 2px; background: linear-gradient(180deg, #f6e7c4 0%, var(--gold-soft) 55%, #c9a35f 100%); }
+.footer .footer-occasion-art:not(.occasion-art) { font-family: var(--font-display); font-style: italic; font-size: 22px; color: var(--gold-soft); }
+.footer .footer-divider { width: min(240px, 60vw); margin: 18px auto 4px; color: var(--gold-soft); }
+.footer .footer-mono { font-size: 34px; }

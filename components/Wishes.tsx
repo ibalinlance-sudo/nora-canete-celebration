@@ -3,6 +3,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react
 import { useHiddenSections, useWedding } from "./WeddingProvider";
 import { openRsvp } from "./Rsvp";
 import { Divider } from "./Icons";
+import { hostNames } from "@/lib/wedding";
 
 type Wish = { id: string; name: string; message: string };
 
@@ -110,13 +111,13 @@ export default function Wishes() {
     else setDx(0);
   };
 
-  const dear = `${wedding.groom} & ${wedding.bride}`;
+  const dear = hostNames(wedding);
   return (
-    <section id="wishes" ref={ref} className={`section wishes bg-sage ${visible ? "is-visible" : ""}`}>
+    <section id="wishes" ref={ref} className={`section wishes bg-manor ${visible ? "is-visible" : ""}`}>
       <div className="wishes-inner">
         <header className="wishes-head">
           <p className="label">Love Notes</p>
-          <h2 className="title">Wishes for {wedding.groom} <em>&amp;</em> {wedding.bride}</h2>
+          <h2 className="title">Wishes for <em>{wedding.groom}</em></h2>
           <Divider />
           <p className="wishes-count">{n} {n === 1 ? "wish" : "wishes"} and counting</p>
         </header>

@@ -3,7 +3,7 @@
 // by hand, "add to calendar" links and a closing line, over a few soft drifting bubbles.
 import { weddingParts, googleCalendarUrl, downloadIcs, weekdayOf } from "@/lib/date";
 import { useWedding } from "./WeddingProvider";
-import { IconCalendar, Divider } from "./Icons";
+import { IconCalendar, Divider, Flourish } from "./Icons";
 import Bubbles from "./Bubbles";
 
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
@@ -40,9 +40,7 @@ export default function SaveTheDate() {
 
         <div className="sd-cal reveal reveal-zoom d2" role="grid" aria-label={`${MONTHS[month]} ${year}`}>
           <p className="sd-cal-month">
-            <svg className="sd-sprig" viewBox="0 0 60 16" aria-hidden>
-              <path d="M2 8h56" /><path d="M30 8c-4-5-10-6-14-4 3 4 9 5 14 4ZM30 8c4-5 10-6 14-4-3 4-9 5-14 4Z" />
-            </svg>
+            <Flourish className="sd-sprig" />
             <span>{MONTHS[month]} <small>{year}</small></span>
           </p>
           {DOW.map((d, i) => <span key={i} className="dow" aria-hidden>{d}</span>)}
@@ -65,7 +63,7 @@ export default function SaveTheDate() {
         </div>
 
         <div className="sd-note reveal d3">
-          <p>Two hearts, one promise, and a day we&rsquo;ll remember forever &mdash; we would be honoured to have you there.</p>
+          <p>Eight wonderful decades of life and love &mdash; we would be delighted to have you there.</p>
           <span className="label">Formal invitation &amp; RSVP below</span>
         </div>
       </div>

@@ -6,6 +6,7 @@ import { useWedding } from "./WeddingProvider";
 import Monogram from "./Monogram";
 import LetterMessage from "./LetterMessage";
 import { Divider } from "./Icons";
+import { hostNames } from "@/lib/wedding";
 
 type NoteKey = keyof Wedding["letter"]["notes"];
 const NOTE_FOR: Record<Group, NoteKey> = {
@@ -87,8 +88,8 @@ export default function PersonalLetter() {
                 <p>{slot ? "Your name is now part of our entourage, and we’ve" : "We’ve"} added you to our guest list, so there’s no need to RSVP separately.</p>
                 <p>We’ll see you on <b>{wedding.dateLabel}</b> at {wedding.ceremony.name}.</p>
                 {msgSent
-                  ? <p className="letter-sent">✓ Your message is on its way to {wedding.groom} &amp; {wedding.bride}.</p>
-                  : <button className="btn btn-gold btn-sm" onClick={() => setMsgOpen(true)}>Leave a message for the couple</button>}
+                  ? <p className="letter-sent">✓ Your message is on its way to {hostNames(wedding)}.</p>
+                  : <button className="btn btn-gold btn-sm" onClick={() => setMsgOpen(true)}>Leave a birthday message</button>}
                 {showDress && slot && <a className="btn btn-outline btn-sm" href="#dress-code">See what to wear</a>}
                 <button className="letter-change" disabled={busy} onClick={() => answer("declined")}>Can’t make it after all?</button>
               </div>
@@ -100,7 +101,7 @@ export default function PersonalLetter() {
                 <p>Thank you for letting us know. You will always be part of our story.</p>
                 <div className="letter-encourage">
                   {msgSent
-                    ? <p className="letter-sent">✓ Your message is on its way to {wedding.groom} &amp; {wedding.bride}.</p>
+                    ? <p className="letter-sent">✓ Your message is on its way to {hostNames(wedding)}.</p>
                     : <>
                         <p>Even if you can’t be there, a few words from you would mean the world to us.</p>
                         <button className="btn btn-gold btn-sm" onClick={() => setMsgOpen(true)}>Send us your wishes</button>
@@ -115,7 +116,7 @@ export default function PersonalLetter() {
 
         {msgOpen && <LetterMessage invite={invite} nick={nick} declined={status === "declined"} onClose={() => setMsgOpen(false)} onSent={() => setMsgSent(true)} />}
 
-        <p className="letter-sign">{wedding.letter.signoff}<br /><span>{wedding.groom} &amp; {wedding.bride}</span></p>
+        <p className="letter-sign">{wedding.letter.signoff}<br /><span>The Family of {hostNames(wedding)}</span></p>
       </article>
     </section>
   );

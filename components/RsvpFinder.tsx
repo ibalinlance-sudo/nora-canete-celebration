@@ -128,7 +128,7 @@ export function GuestFinder({ inputRef, onPick }: { inputRef: React.RefObject<HT
                 {!options.length && (
                   <div className="rf-none">
                     <strong>No name matches “{q.trim()}”</strong>
-                    <span>Try only your first or last name, as written on your invitation. Still nothing? Message the couple.</span>
+                    <span>Try only your first or last name, as written on your invitation. Still nothing? Message the family.</span>
                   </div>
                 )}
               </>

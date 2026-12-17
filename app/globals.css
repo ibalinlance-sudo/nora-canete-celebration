@@ -1,36 +1,41 @@
 /* ─────────────────────────────────────────────────────────────────────────────
-   Minimalist wedding invitation — Sage, Champagne & Ivory.
-   Beauty through type, space and hairlines: no photographs are needed.
+   Bridgerton Elegance — a Regency invitation in ivory and champagne with antique gold, lavender, blush and sage.
+   Ornate gold frames, florals in the corners, calligraphy for the name, a high-contrast serif for headings.
    This file: tokens, base, type, buttons, nav, menu and hero (the envelope cover is in styles/envelope.css).
-   Sections live in styles/sections.css, the RSVP & wishes in styles/rsvp.css,
-   and the optional photo-led sections in styles/extras.css.
-   Colour variable names are shared with the dashboard (lib/theme.ts → Fonts & Colors).
+   Sections live in styles/sections.css, the RSVP & wishes in styles/rsvp.css, the optional photo-led sections in
+   styles/extras.css, backgrounds & corners in styles/decor.css, and the Regency finish in styles/regency.css.
+   Colour variable names are shared with the dashboard (lib/theme.ts → Fonts & Colors); some keep their
+   original names (--brown, --wine, --olive…) but now hold the Regency palette.
    ───────────────────────────────────────────────────────────────────────────── */
 :root {
-  --ivory: #faf7f0;       /* page */
-  --cream: #f3eee2;       /* alternate sections */
-  --blush-soft: #f3eee2;
-  --paper: #fdfbf6;       /* cards on any background */
-  --sand: #e6d5b5;
-  --ink: #3c4036;
-  --ink-soft: #5e6357;
-  --muted: #8b8f82;
-  --brown: #4a5543;       /* deep sage: names, titles, buttons, footer */
-  --brown-2: #394233;     /* deeper sage (the /table page) */
-  --wine: #6f7f62;        /* sage: small capitals, italic accents */
-  --olive-dark: #7f8f71;  /* button and focus borders */
-  --olive: #c9d1bd;       /* pale sage */
-  --sage: #a7b59a;        /* the sprigs */
-  --gold: #b9a37a;        /* champagne, deep: ornaments, ampersands */
-  --gold-soft: #e6d5b5;   /* champagne */
-  --line: color-mix(in srgb, var(--gold) 45%, transparent);
-  --line-soft: color-mix(in srgb, var(--gold) 26%, transparent);
+  --ivory: #fff9f0;       /* page (Ivory Cream) */
+  --cream: #f5ebdd;       /* alternate sections (Champagne) */
+  --blush-soft: #f8e7e4;  /* blush wash */
+  --paper: #fffcf7;       /* cards on any background */
+  --sand: #f5ebdd;
+  --ink: #4a3b48;         /* plum-tinted ink */
+  --ink-soft: #66556a;
+  --muted: #8f8090;
+  --brown: #806080;       /* Dusty Purple: titles, buttons, nav bar, footer */
+  --brown-2: #664a66;     /* deeper dusty purple (the /table page) */
+  --wine: #8c6683;        /* Muted Mauve, deepened for small text: italic accents */
+  --olive-dark: #b58a3a;  /* Antique Gold: button and focus borders */
+  --olive: #e3d6ec;       /* pale lavender */
+  --sage: #879477;        /* Sage Green: foliage */
+  --gold: #b58a3a;        /* Antique Gold: ornaments, dividers, frames */
+  --gold-deep: #8d6a26;   /* antique gold deep enough for small capitals */
+  --gold-soft: #e8d3a2;   /* pale gilt */
+  --lavender: #b9a0d0;
+  --blush: #e8b6b5;
+  --mauve: #a77d99;
+  --line: color-mix(in srgb, var(--gold) 55%, transparent);
+  --line-soft: color-mix(in srgb, var(--gold) 30%, transparent);
   --err: #9a3b2e;
 
-  --font-display: "Cormorant Garamond", Georgia, serif;
-  --font-body: "EB Garamond", Georgia, serif;
-  --font-script: "Pinyon Script", cursive;
-  --font-label: "Jost", "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-body: "Cormorant Garamond", Georgia, serif;
+  --font-script: "Great Vibes", cursive;
+  --font-label: "Cinzel", Georgia, serif;
 
   --sec-pad: clamp(84px, 12vw, 150px);
   --ease: cubic-bezier(0.22, 1, 0.36, 1);

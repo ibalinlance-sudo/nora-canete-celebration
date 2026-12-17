@@ -168,3 +168,70 @@
 
 @keyframes eq { from { height: 3px; } to { height: 14px; } }
 @keyframes moRise { from { transform: translateY(0); } to { transform: translateY(-50%); } }
+
+/* ─── Snap & Share, compact: a slimmer card, three soft tiles, gold-ringed buttons ─── */
+.snap-inner.sage-card { max-width: 880px; padding: clamp(36px, 5.5vw, 54px) clamp(18px, 4vw, 40px); }
+.snap .snap-head { margin-bottom: clamp(22px, 3.6vw, 32px); }
+.snap .snap-eyebrow { margin-bottom: 8px; font-size: 11px; color: var(--gold-deep); }
+.snap .snap-title { font-family: var(--font-script); font-weight: 400; font-size: clamp(42px, 7vw, 60px); line-height: 1.1; color: var(--gold); }
+.snap .snap-intro { max-width: 460px; margin-top: 10px; font-family: var(--font-display); font-style: italic; font-size: clamp(15.5px, 2vw, 17px); line-height: 1.6; color: var(--ink-soft); }
+.snap .snap-panel { gap: 12px; background: none; border: 0; }
+.snap .snap-col { gap: 12px; padding: 22px 18px; border: 1px solid color-mix(in srgb, var(--gold) 32%, transparent); border-radius: 14px;
+  background: linear-gradient(180deg, #fffdf9, color-mix(in srgb, var(--paper) 92%, var(--blush))); }
+.snap .snap-col + .snap-col { border-left: 1px solid color-mix(in srgb, var(--gold) 32%, transparent); border-top: 1px solid color-mix(in srgb, var(--gold) 32%, transparent); }
+.snap .snap-col-hi { box-shadow: 0 0 0 2px color-mix(in srgb, var(--gold) 55%, transparent); }
+.snap .snap-colhead { gap: 2px; }
+.snap .snap-num { font-size: 15px; }
+.snap .snap-colhead h3 { font-size: 22px; color: var(--brown); }
+.snap .snap-colhead p { font-size: 14px; }
+.snap .snap-qr { width: 124px; padding: 6px; border-radius: 8px; border-color: color-mix(in srgb, var(--gold) 35%, transparent); }
+.snap .snap-link, .snap .snap-tag, .snap .snap-album { font-size: 10px; color: var(--gold-deep); text-decoration-color: color-mix(in srgb, var(--gold) 55%, transparent); }
+.snap .snap-socials { gap: 7px; }
+.snap .snap-socials a, .snap .snap-socials button { width: 40px; height: 40px; border-color: color-mix(in srgb, var(--gold) 55%, transparent); color: var(--brown); background: #fff; }
+.snap .snap-socials a:hover, .snap .snap-socials button:hover { background: var(--brown); border-color: var(--brown); color: var(--ivory); }
+.snap .snap-btn { min-height: 38px; padding: 0 16px; border-radius: 999px; border-color: var(--brown); background: var(--brown); color: var(--ivory); }
+.snap .snap-name { width: 100%; max-width: 240px; padding: 9px 12px; border-radius: 8px; font-size: 15px; }
+.snap .snap-drop { max-width: 240px; padding: 12px 14px; border-radius: 10px; border-color: color-mix(in srgb, var(--gold) 70%, transparent); background: #fff; }
+.snap .snap-drop b { font-size: 17px; }
+.snap .snap-drop small { font-size: 12.5px; }
+.snap .snap-upqr { gap: 6px; margin-top: 2px; padding-top: 12px; border-top-color: color-mix(in srgb, var(--gold) 25%, transparent); }
+.snap .snap-upqr .snap-qr { width: 92px; }
+.snap .snap-upqr-note { font-size: 13px; }
+/* phones: one slim tile per step, set as a row — the step's heading on the left-aligned line, its controls beside or
+   under it — so the whole card fits in about one screen; the upload QR (for another phone or the venue) is left out */
+@media (max-width: 859px) {
+  .snap-inner.sage-card { padding: 30px 14px 18px; }
+  .snap .snap-head { margin-bottom: 18px; }
+  .snap .snap-title { font-size: clamp(38px, 11vw, 46px); }
+  .snap .snap-intro { margin-top: 6px; font-size: 14.5px; line-height: 1.5; }
+  .snap .snap-panel { gap: 10px; }
+  .snap .snap-col { align-items: stretch; gap: 10px; padding: 14px 14px; text-align: left; border-radius: 12px; }
+  .snap .snap-colhead { display: grid; grid-template-columns: auto 1fr; align-items: baseline; gap: 0 8px; text-align: left; }
+  .snap .snap-num { grid-row: 1 / 3; align-self: start; min-width: 22px; padding-top: 3px; font-size: 14px; }
+  .snap .snap-colhead h3 { font-size: 19px; line-height: 1.2; }
+  .snap .snap-colhead p { grid-column: 2; font-size: 13px; line-height: 1.35; }
+  /* scan: the QR on the left, the heading and "Save QR" beside it */
+  .snap .snap-col.is-scan { display: grid; grid-template-columns: auto 1fr; grid-template-areas: "qr head" "qr link"; align-items: center; gap: 4px 14px; }
+  .snap .is-scan .snap-colhead { grid-area: head; align-self: end; }
+  .snap .is-scan .snap-qr { grid-area: qr; width: 86px; padding: 4px; }
+  .snap .is-scan .snap-link { grid-area: link; align-self: start; justify-self: start; margin-left: 30px; }
+  /* share: the icons in one row, the button full width */
+  .snap .snap-socials { flex-wrap: wrap; justify-content: flex-start; gap: 6px; padding-left: 30px; }
+  .snap .snap-socials a, .snap .snap-socials button { width: 34px; height: 34px; }
+  .snap .snap-socials svg { width: 16px; height: 16px; }
+  .snap .snap-btn { justify-content: center; min-height: 36px; margin-left: 30px; font-size: 10px; letter-spacing: 0.16em; }
+  .snap .snap-tag { margin-left: 30px; align-self: flex-start; }
+  /* upload: name and the photo button full width */
+  .snap .is-upload .snap-name, .snap .is-upload .snap-drop, .snap .is-upload .snap-sending { width: auto; max-width: none; margin-left: 30px; }
+  .snap .is-upload .snap-name { padding: 8px 12px; font-size: 14.5px; text-align: left; }
+  .snap .is-upload .snap-drop { padding: 10px 12px; }
+  .snap .is-upload .snap-drop b { font-size: 16px; }
+  .snap .snap-album { margin-left: 30px; align-self: flex-start; }
+  /* upload: its QR on the left (like Scan), the heading, name and photo button beside it */
+  .snap .snap-col.is-upload { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 8px 14px; }
+  .snap .is-upload > * { grid-column: 2; }
+  .snap .is-upload .snap-upqr { grid-column: 1; grid-row: 1 / span 4; align-self: center; margin: 0; padding: 0; border: 0; gap: 4px; }
+  .snap .is-upload .snap-upqr .snap-qr { width: 86px; padding: 4px; }
+  .snap .is-upload .snap-upqr-note { display: none; }
+  .snap .is-upload .snap-name, .snap .is-upload .snap-drop, .snap .is-upload .snap-sending, .snap .is-upload .snap-album { margin-left: 0; }
+}

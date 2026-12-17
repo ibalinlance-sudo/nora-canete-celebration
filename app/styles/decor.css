@@ -2,47 +2,51 @@
    Loaded after the other stylesheets, so these choices win. */
 
 :root {
-  --leaf-cream: #f2e8d5; /* the paper colour of the leaf backdrop (public/images/details/background.png) */
-  --mist: color-mix(in srgb, var(--olive) 26%, var(--ivory));
-  --champ-tint: color-mix(in srgb, var(--gold-soft) 34%, var(--ivory));
+  --leaf-cream: #f8efe3; /* the warm parchment of the garden backdrop */
+  --mist: color-mix(in srgb, var(--olive) 34%, var(--ivory));          /* a lavender mist */
+  --champ-tint: color-mix(in srgb, var(--cream) 80%, var(--ivory));    /* champagne */
+  --damask-gold: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cpath d='M32 0 64 32 32 64 0 32Z' fill='none' stroke='%23e8d3a2' stroke-opacity='.22' stroke-width='.7'/%3E%3Cpath d='M32 22c-3.4 4.2-3.4 7.4 0 10c3.4-2.6 3.4-5.8 0-10Zm0 10c-4.6-.3-8 1.6-9 4.6c3.4.6 6.6-.8 9-4.6Zm0 0c4.6-.3 8 1.6 9 4.6c-3.4.6-6.6-.8-9-4.6Z' fill='%23e8d3a2' fill-opacity='.16'/%3E%3C/svg%3E");
+  --damask-soft: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72'%3E%3Cpath d='M36 0 72 36 36 72 0 36Z' fill='none' stroke='%23b58a3a' stroke-opacity='.07' stroke-width='.7'/%3E%3Cpath d='M36 26c-3.4 4.2-3.4 7.4 0 10c3.4-2.6 3.4-5.8 0-10Zm0 10c-4.6-.3-8 1.6-9 4.6c3.4.6 6.6-.8 9-4.6Zm0 0c4.6-.3 8 1.6 9 4.6c-3.4.6-6.6-.8-9-4.6Z' fill='%23b9a0d0' fill-opacity='.1'/%3E%3C/svg%3E");
 }
 
 /* ─── Backgrounds ───
-   They alternate down the page (leaf backdrop · sage mist · champagne · ivory), and every one starts and ends on
-   ivory, so one section melts into the next with no visible seam. The leaf backdrop is used as two fading pieces
-   (its leafy top and leafy bottom, public/images/details/leaf-*.webp) at their own proportions, so it is never
-   stretched or cropped however tall the section is. */
+   They alternate down the page (garden parchment · lavender mist · champagne · ivory), and every one starts and ends
+   on ivory, so one section melts into the next with no visible seam. All are drawn in CSS: soft glows of lavender,
+   blush and sage over warm parchment, with a faint gold-and-lavender damask, like antique stationery. */
 .section, .hero { isolation: isolate; overflow-x: clip; }
 .section.bg-leaf, .hero.bg-leaf {
   background:
     linear-gradient(180deg, var(--ivory) 0, transparent 70px, transparent calc(100% - 70px), var(--ivory) 100%),
-    radial-gradient(ellipse 62% 48% at 50% 50%, color-mix(in srgb, var(--paper) 62%, transparent) 0%, transparent 100%),
-    url("/images/details/leaf-top.webp") center top / 100% auto no-repeat,
-    url("/images/details/leaf-bottom.webp") center bottom / 100% auto no-repeat,
+    radial-gradient(ellipse 62% 48% at 50% 50%, color-mix(in srgb, var(--paper) 78%, transparent) 0%, transparent 100%),
+    radial-gradient(ellipse 48% 38% at 6% 10%, color-mix(in srgb, var(--lavender) 26%, transparent), transparent 70%),
+    radial-gradient(ellipse 44% 36% at 96% 12%, color-mix(in srgb, var(--blush) 24%, transparent), transparent 70%),
+    radial-gradient(ellipse 46% 36% at 4% 92%, color-mix(in srgb, var(--blush) 20%, transparent), transparent 70%),
+    radial-gradient(ellipse 46% 36% at 96% 92%, color-mix(in srgb, var(--sage) 14%, transparent), transparent 70%),
+    var(--damask-soft) center / 72px,
     var(--leaf-cream);
 }
 .section.bg-mist {
   background:
-    radial-gradient(ellipse 70% 55% at 50% 50%, color-mix(in srgb, var(--paper) 55%, transparent), transparent 100%),
+    radial-gradient(ellipse 70% 55% at 50% 50%, color-mix(in srgb, var(--paper) 60%, transparent), transparent 100%),
+    var(--damask-soft) center / 72px,
     linear-gradient(180deg, var(--ivory) 0%, var(--mist) 22%, var(--mist) 78%, var(--ivory) 100%);
 }
 .section.bg-champagne {
   background:
     radial-gradient(ellipse 60% 45% at 50% 38%, color-mix(in srgb, #fff 55%, transparent), transparent 100%),
+    radial-gradient(ellipse 40% 30% at 92% 80%, color-mix(in srgb, var(--blush) 16%, transparent), transparent 70%),
     linear-gradient(180deg, var(--ivory) 0%, var(--champ-tint) 24%, var(--champ-tint) 76%, var(--ivory) 100%);
 }
 .section.bg-ivory { background: var(--ivory); }
 
-/* sage leaves (public/images/details/background-also.png): a deep sage band for the invitation, the order of the
-   day, Snap & Share, the love notes and the reminders. Like the leaf backdrop, its leafy top and bottom are separate
-   fading layers over its own sage gradient, so it never stretches; a thin champagne rule marks each edge. */
+/* the Regency band: a deep lavender-plum silk with a faint gilt damask, for the invitation, the order of events,
+   Snap & Share and the love notes; a thin gold rule marks each edge. (The class keeps its original name.) */
 .section.bg-sage {
-  --sage-deep: #6f7a53;
+  --sage-deep: #6c4f6e;
   background:
-    url("/images/details/sage-top.webp") center top / max(100%, 640px) auto no-repeat,
-    url("/images/details/sage-bottom.webp") center bottom / max(100%, 640px) auto no-repeat,
-    radial-gradient(ellipse 75% 60% at 50% 50%, #a8b08b 0%, #8d9771 58%, var(--sage-deep) 100%);
-  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--gold-soft) 65%, transparent), inset 0 -1px 0 color-mix(in srgb, var(--gold-soft) 65%, transparent);
+    var(--damask-gold) center / 64px,
+    radial-gradient(ellipse 80% 60% at 50% 45%, #a88cb6 0%, #8d6f93 55%, var(--sage-deep) 100%);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--gold-soft) 75%, transparent), inset 0 4px 0 color-mix(in srgb, var(--gold) 0%, transparent), inset 0 -1px 0 color-mix(in srgb, var(--gold-soft) 75%, transparent);
 }
 /* the ivory card that holds each sage section's words */
 .sage-card, .bg-sage .invite-card {
@@ -63,13 +67,27 @@
   .sage-card > .corner-bl { bottom: -12px; left: -8px; }
 }
 .schedule.sage-card { margin-top: 0; max-width: 640px; }
-/* the numbered order of the day: a slim number column so the titles have the room */
-.tl-untimed .tl-item { grid-template-columns: 34px 13px 1fr; gap: 0 18px; }
-.tl-untimed .tl-step { padding-top: 4px; }
+/* the numbered order of the day: each moment on a gold medallion strung along one gilt line */
+.tl-untimed { max-width: 440px; margin: 6px auto 0; }
+.tl-untimed .tl-item { grid-template-columns: 42px 1fr; gap: 0 18px; align-items: center; padding: 10px 0; }
+.tl-untimed .tl-dot { display: none; }
+.tl-untimed .tl-item::before { content: ""; position: absolute; left: 20.5px; top: 0; bottom: 0; width: 1px;
+  background: color-mix(in srgb, var(--gold) 55%, transparent); }
+.tl-untimed .tl-item:first-child::before { top: 50%; }
+.tl-untimed .tl-item:last-child::before { bottom: 50%; }
+.tl-untimed .tl-step { position: relative; display: grid; place-items: center; width: 42px; height: 42px; padding: 0;
+  border-radius: 50%; border: 1px solid var(--gold); background: var(--paper);
+  box-shadow: inset 0 0 0 3px var(--paper), inset 0 0 0 4px color-mix(in srgb, var(--gold) 35%, transparent);
+  font-size: 17px; font-style: italic; line-height: 1; text-align: center; color: var(--gold-deep); }
+.tl-untimed .tl-text { padding: 6px 0; text-align: left; }
+.tl-untimed .tl-label { font-size: 22px; line-height: 1.3; }
+.tl-untimed .tl-place { margin-top: 2px; font-size: 14px; }
 @media (max-width: 600px) {
   .sage-card { padding: 44px 20px 40px; }
-  .tl-untimed .tl-item { grid-template-columns: 26px 13px 1fr; gap: 0 14px; }
-  .tl-untimed .tl-label { font-size: 21px; line-height: 1.3; }
+  .tl-untimed .tl-item { grid-template-columns: 38px 1fr; gap: 0 14px; padding: 8px 0; }
+  .tl-untimed .tl-item::before { left: 18.5px; }
+  .tl-untimed .tl-step { width: 38px; height: 38px; font-size: 15px; }
+  .tl-untimed .tl-label { font-size: 20px; }
 }
 .snap-inner.sage-card { max-width: 1000px; }
 .wishes-inner.sage-card { max-width: 620px; }
@@ -111,9 +129,10 @@
 .section.thanks.bg-leaf {
   background:
     linear-gradient(180deg, var(--ivory) 0, transparent 70px),
-    radial-gradient(ellipse 62% 48% at 50% 46%, color-mix(in srgb, var(--paper) 62%, transparent) 0%, transparent 100%),
-    url("/images/details/leaf-top.webp") center top / 100% auto no-repeat,
-    url("/images/details/leaf-bottom.webp") center bottom / 100% auto no-repeat,
+    radial-gradient(ellipse 62% 48% at 50% 46%, color-mix(in srgb, var(--paper) 78%, transparent) 0%, transparent 100%),
+    radial-gradient(ellipse 50% 40% at 8% 90%, color-mix(in srgb, var(--lavender) 22%, transparent), transparent 70%),
+    radial-gradient(ellipse 50% 40% at 92% 90%, color-mix(in srgb, var(--blush) 22%, transparent), transparent 70%),
+    var(--damask-soft) center / 72px,
     var(--leaf-cream);
 }
 .footer { position: relative; box-shadow: inset 0 1px 0 color-mix(in srgb, var(--gold-soft) 70%, transparent), inset 0 4px 0 var(--brown), inset 0 5px 0 color-mix(in srgb, var(--gold) 35%, transparent); }
@@ -127,17 +146,16 @@
 .invite-card .corner-tr { top: -22px; right: -26px; }
 .invite-card .corner-bl { bottom: -22px; left: -26px; }
 @media (max-width: 600px) {
-  .corner { opacity: 0.92; }
   .invite-card .corner-tr { top: -16px; right: -12px; }
   .invite-card .corner-bl { bottom: -16px; left: -12px; }
 }
 
 /* ─── Botanical touches ─── */
-/* a tiny leaf either side of each section's small label */
+/* a small gold scroll either side of each section's small label */
 .sec-head > .label { display: inline-flex; align-items: center; gap: 0.9em; }
 .sec-head > .label::before, .sec-head > .label::after {
   content: ""; width: 26px; height: 12px; flex: none; opacity: 0.85;
-  background: center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 12'%3E%3Cpath d='M1 6h12' stroke='%23b9a37a' stroke-width='.8'/%3E%3Cpath d='M13 6c3-4.6 8-5.4 12-4.2-1.8 4-7 6.2-12 4.2Z' fill='%23a7b59a' fill-opacity='.55' stroke='%236f7f62' stroke-width='.6'/%3E%3C/svg%3E");
+  background: center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 12'%3E%3Cpath d='M1 6h11' stroke='%23b58a3a' stroke-width='.8' stroke-linecap='round'/%3E%3Cpath d='M12 6c3 0 5-3.6 8.4-3.6c2.4 0 3.4 2 2.2 3.3c-1 1-2.6.3-2.2-.9' fill='none' stroke='%23b58a3a' stroke-width='.8' stroke-linecap='round'/%3E%3Cpath d='M12 6c3 0 5 3.4 8 3.4' fill='none' stroke='%23b58a3a' stroke-width='.8' stroke-linecap='round'/%3E%3Ccircle cx='24.6' cy='6' r='.9' fill='%23b58a3a'/%3E%3C/svg%3E");
 }
 .sec-head > .label::after { transform: scaleX(-1); }
 .sec-head > .label { padding-left: 0; }

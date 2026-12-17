@@ -30,7 +30,7 @@ export async function POST(req: Request) {
   if (!name || !attending) return bad("Name and attendance are required.");
   const phone = clip(b.phone, 30).trim();
   if ((attending === "yes" || phone) && !PHONE.test(phone)) return bad("Please enter a valid phone number.");
-  if (clip(b.message, 1000).trim().length < 3) return bad("Please leave a message for the couple.");
+  if (clip(b.message, 1000).trim().length < 3) return bad("Please leave a short birthday message.");
 
   // search mode: only encoded names can reply, and never for more seats than reserved for them
   const content = await getContent();
@@ -42,8 +42,8 @@ export async function POST(req: Request) {
   let maxPax = Math.max(1, Math.min(10, Number(rsvp.maxGuests) || 1));
   if (rsvp.mode === "search") {
     const entry = await guestByName(name);
-    if (!entry) return bad("We couldn’t find your name on the guest list. Please search again or message the couple.", 404);
-    if (entry.confirmed) return bad("You’ve already confirmed your attendance. Thank you! Message the couple if you need to change it.", 409);
+    if (!entry) return bad("We couldn’t find your name on the guest list. Please search again or message the family.", 404);
+    if (entry.confirmed) return bad("You’ve already confirmed your attendance. Thank you! Message the family if you need to change it.", 409);
     name = entry.name;
     maxPax = entry.pax;
   }

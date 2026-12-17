@@ -5,6 +5,7 @@
 import { siteEntourage, customGroups, type Group as GroupKey } from "@/lib/entourage";
 import { useWedding } from "./WeddingProvider";
 import { Divider } from "./Icons";
+import Corners from "./Corners";
 
 type Col = { title?: string; names: string[] };
 
@@ -119,12 +120,13 @@ export default function Entourage() {
   const chunks = <T,>(a: T[], n: number) => Array.from({ length: Math.ceil(a.length / n) }, (_, i) => a.slice(i * n, i * n + n));
 
   return (
-    <section id="entourage" className="section entourage">
-      <div>
-        <div className="container ent-wrap">
+    <section id="entourage" className="section entourage bg-manor">
+      <Corners at={["tl", "tr", "bl", "br"]} size="lg" still />
+      <div className="container">
+        <div className="sage-card ent-card reveal reveal-zoom">
           <header className="ent-head reveal">
-            <p className="label">With love &amp; gratitude</p>
-            <h2 className="title">The <em>Entourage</em></h2>
+            <p className="label">Honouring eight decades</p>
+            <h2 className="title">Candles <em>&amp;</em> Roses</h2>
             <Divider />
             {wedding.entourageFamilies && <p className="ent-families">{wedding.entourageFamilies}</p>}
           </header>
@@ -142,7 +144,20 @@ export default function Entourage() {
           <Pair left={{ title: "Groomsmen", names: names("groomSquad") }} right={{ title: "Bridesmaids", names: names("brideSquad") }} />
           {chunks(bearers.filter((b) => b.names.length), 3).map((row, i) => <Trio key={`b${i}`} cols={row} />)}
           {g.flowerGirls.length > 0 && <Single col={{ title: "Flower Girls", names: names("flowerGirls") }} />}
-          {chunks(extra, 3).map((row, i) => <Trio key={`x${i}`} cols={row} />)}
+          {/* your own roles (the 8 Candles, the 8 Roses…): each a titled panel with its names one per line */}
+          {extra.some((c) => c.names.length) && (
+            <div className="ent-groups">
+              {extra.filter((c) => c.names.length).map((c) => (
+                <div key={c.title} className="ent-group reveal">
+                  <h3 className="ent-group-title">{c.title}</h3>
+                  <span className="ent-group-rule" aria-hidden />
+                  <ol className="ent-list">
+                    {c.names.map((n, i) => <li key={n + i} style={{ ["--i" as string]: i }}>{n}</li>)}
+                  </ol>
+                </div>
+              ))}
+            </div>
+          )}
           {crew.map((c) => <Crew key={c.title} title={c.title} people={c.people} />)}
         </div>
       </div>

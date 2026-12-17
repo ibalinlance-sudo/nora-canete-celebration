@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, EB_Garamond, Pinyon_Script, Jost } from "next/font/google";
+import { Cormorant_Garamond, Playfair_Display, Great_Vibes, Cinzel } from "next/font/google";
+import { hostNames } from "@/lib/wedding";
 import { getContent } from "@/lib/content";
 import { shareMeta, siteUrl } from "@/lib/seo";
 import { themeCss } from "@/lib/theme";
@@ -9,30 +10,32 @@ import "./styles/rsvp.css";
 import "./styles/extras.css";
 import "./styles/envelope.css";
 import "./styles/decor.css";
+import "./styles/regency.css";
 
-// Minimalist type: Cormorant Garamond for names and titles, EB Garamond for reading, Jost for the small spaced capitals.
-const display = Cormorant_Garamond({ subsets: ["latin"], weight: ["300", "400", "500"], style: ["normal", "italic"], variable: "--font-display" });
-const body = EB_Garamond({ subsets: ["latin"], style: ["normal", "italic"], variable: "--font-body" });
-const script = Pinyon_Script({ subsets: ["latin"], weight: "400", variable: "--font-script" });
-const label = Jost({ subsets: ["latin"], weight: ["300", "400", "500"], variable: "--font-label" });
+// Regency type: Playfair Display (high contrast) for headings, Cormorant Garamond for reading, Great Vibes for the
+// calligraphy, Cinzel for the small spaced capitals.
+const display = Playfair_Display({ subsets: ["latin"], weight: ["400", "500", "600"], style: ["normal", "italic"], variable: "--font-display" });
+const body = Cormorant_Garamond({ subsets: ["latin"], weight: ["400", "500", "600"], style: ["normal", "italic"], variable: "--font-body" });
+const script = Great_Vibes({ subsets: ["latin"], weight: "400", variable: "--font-script" });
+const label = Cinzel({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-label" });
 
 export async function generateMetadata(): Promise<Metadata> {
   const w = await getContent();
-  const couple = `${w.groom} & ${w.bride}`;
+  const couple = hostNames(w);
   return {
     metadataBase: new URL(siteUrl),
-    applicationName: couple,
-    keywords: [...new Set([couple, `${w.groom} and ${w.bride}`, `${w.bride} and ${w.groom}`, `${w.groomFull} and ${w.brideFull}`, `${w.groom} and ${w.bride} wedding`, `${w.groom} and ${w.bride} wedding invitation`, "wedding", "wedding invitation", "RSVP", w.dateLabel, w.ceremony.name, w.reception.name, w.hashtag].filter(Boolean))],
+    applicationName: `${couple}’s ${w.occasionShort}`,
+    keywords: [...new Set([couple, `${couple} ${w.occasionShort}`, `${couple} birthday`, `${w.occasionShort} invitation`, "birthday invitation", "Bridgerton", "RSVP", w.dateLabel, w.ceremony.name, w.hashtag].filter(Boolean))],
     authors: [{ name: couple }],
     creator: couple,
-    category: "wedding",
-    appleWebApp: { capable: true, title: couple, statusBarStyle: "default" },
+    category: "celebration",
+    appleWebApp: { capable: true, title: `${couple}’s ${w.occasionShort}`, statusBarStyle: "default" },
     formatDetection: { telephone: false, email: false, address: false },
     ...shareMeta(w),
   };
 }
 
-export const viewport: Viewport = { themeColor: "#faf7f0", colorScheme: "light", width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { themeColor: "#fff9f0", colorScheme: "light", width: "device-width", initialScale: 1 };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   // fonts & colours chosen in the dashboard (validated in lib/theme.ts)

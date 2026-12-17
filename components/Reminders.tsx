@@ -3,8 +3,6 @@ import { useRef, useState } from "react";
 import { defaultWedding } from "@/lib/wedding";
 import { useWedding } from "./WeddingProvider";
 import { Divider } from "./Icons";
-import Corners from "./Corners";
-import Bubbles from "./Bubbles";
 
 /** "FAQs": a title, then the questions as hairline rows that open to show their answer. */
 export default function Reminders() {
@@ -30,10 +28,8 @@ export default function Reminders() {
   if (!items.length) return null;
 
   return (
-    <section id="reminders" className="section reminders bg-champagne">
-      <Bubbles seed={4} />
+    <section id="reminders" className="section reminders bg-sage">
       <div className="narrow sage-card">
-        <Corners at={["tr", "bl"]} size="sm" drift={0} />
         <header className="sec-head reveal">
           <p className="label">Good to know</p>
           <h2 className="title">{r.title || "Gentle Reminders"}</h2>
