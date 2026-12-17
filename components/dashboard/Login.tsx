@@ -20,7 +20,7 @@ export default function Login({ configured }: { configured: boolean }) {
       <form className="db-login-card" onSubmit={submit}>
         <span className="db-mono db-mono-lg" style={{ WebkitMaskImage: 'url("/monogram/monogram-web.png")', maskImage: 'url("/monogram/monogram-web.png")' }} />
         <h1>Invitation Dashboard</h1>
-        <p>Edit the wedding website and upload photos.</p>
+        <p>Edit the birthday invitation and upload photos.</p>
         {configured ? (
           <>
             <input type="password" autoFocus autoComplete="current-password" placeholder="Password" value={pw} onChange={(e) => setPw(e.target.value)} />

@@ -19,7 +19,7 @@ export default function StayEditor({ c, up, connected }: { c: Wedding; up: Up; c
   return (
     <Section id="stay" title="Where to Stay" desc="Hotels you recommend to guests travelling in. The section hides itself when no hotel is shown.">
       <Card title="Banner photo">
-        <p className="db-hint">The couple photo at the top of the section. Add a <b>portrait</b> photo for phones and a <b>landscape</b> one for computers. Remove both to show the title without a photo.</p>
+        <p className="db-hint">The photo at the top of the section. Add a <b>portrait</b> photo for phones and a <b>landscape</b> one for computers. Remove both to show the title without a photo.</p>
         <SlotEditor c={c} slot="stay" up={up} connected={connected} />
       </Card>
       <Card title="Wording">

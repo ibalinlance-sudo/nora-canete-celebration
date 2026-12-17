@@ -143,7 +143,7 @@ export default function ReplyRow({ l, n, table, onTable, hidden, onToggleHidden,
       <td className={`db-rs-date ${time(l.submittedAt) ? "" : "is-empty"}`}>{when(l.submittedAt)}</td>
       <td className="db-rs-act">
         {!l.row && !guest && l.entourage ? (
-          <small className="db-rs-via" title="Entourage members answer through their personal invite (Personal Invites tab)">via invite</small>
+          <small className="db-rs-via" title="Candles & Roses answer through their personal invite (Personal Invites tab)">via invite</small>
         ) : l.row || !guest ? (
           <>
             <button type="button" className="db-rs-icon" onClick={start} title={l.row ? "Edit this reply" : "Record a reply for this guest"} aria-label={`Edit ${l.name}`}>

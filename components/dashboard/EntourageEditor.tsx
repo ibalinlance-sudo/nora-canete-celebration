@@ -65,12 +65,13 @@ export default function EntourageEditor({ w, onChange }: { w: Wedding; onChange:
   // roles that are now built in (candle, veil, cord sponsors…) no longer need their own custom list
   const nowBuiltIn = new Set<string>(["parentsGroom", "parentsBride", "candleSponsors", "veilSponsors", "cordSponsors"]);
   const custom = (w.customRoles ?? []).filter((c) => (c.label.trim() || c.ask.trim()) && !nowBuiltIn.has(slotOf(c.ask || c.label)?.group ?? ""));
+  // the birthday's own roles (8 Candles, 8 Roses…) come first; the built-in wedding roles only show when someone has one
   const cards: { title: string; lists: List[]; cols?: 2 | 3 }[] = [
-    ...CARDS.map((c) => ({ title: c.title, cols: c.cols, lists: c.groups.map(builtIn) })),
-    ...(custom.length ? [{ title: "Your own roles", lists: custom.map((c) => {
+    ...(custom.length ? [{ title: "Roles", lists: custom.map((c) => {
       const label = c.label.trim() || c.ask.trim();
-      return { key: `custom:${label}`, label, addLabel: `Add to ${label.toLowerCase()}`, members: groups.custom.filter((m) => m.sub === label), role: c.ask.trim() || label };
+      return { key: `custom:${label}`, label, addLabel: `Add to ${label}`, members: groups.custom.filter((m) => m.sub === label), role: c.ask.trim() || label };
     }) }] : []),
+    ...CARDS.map((c) => ({ title: c.title, cols: c.cols, lists: c.groups.map(builtIn) })).filter((c) => c.lists.some((l) => l.members.length)),
   ];
 
   const renderList = (l: List) => {
@@ -110,7 +111,7 @@ export default function EntourageEditor({ w, onChange }: { w: Wedding; onChange:
           <Grid cols={card.cols ?? 2}>{card.lists.map(renderList)}</Grid>
         </Card>
       ))}
-      <p className="db-hint">Need a role that isn’t listed here? Add it under <b>Personal Invites → Roles</b> — it appears after the Flower Girls.</p>
+      <p className="db-hint">Need another role? Add it under <b>Personal Invites → Roles</b> and it appears here with its own heading.</p>
     </>
   );
 }

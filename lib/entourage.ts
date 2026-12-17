@@ -99,8 +99,11 @@ export function roleFor(s: Slot, w: Pick<Wedding, "groom" | "bride">): string {
 
 export const BEARER_TYPES = ["Bible Bearer", "Ring Bearer", "Coin Bearer"];
 
-/** Suggestions for the invite "Role" field: the built-in roles, then your own. */
+/** Suggestions for the invite "Role" field: your own roles (8 Candles, 8 Roses…) when there are any,
+ *  else the built-in wedding roles. */
 export function roleSuggestions(w: Pick<Wedding, "groom" | "bride" | "customRoles">): string[] {
+  const own = (w.customRoles ?? []).map((c) => c.ask.trim()).filter(Boolean);
+  if (own.length) return own;
   return GROUPS.flatMap((g) => g.key === "custom" ? (w.customRoles ?? []).map((c) => c.ask.trim()).filter(Boolean)
     : g.key === "bearers" ? BEARER_TYPES.map((sub) => roleFor({ group: "bearers", sub }, w)) : [roleFor({ group: g.key }, w)]);
 }

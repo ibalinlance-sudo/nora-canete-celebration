@@ -66,7 +66,7 @@ export default function GuestTools({ items, onChange, onAdded, invites = [], cus
     const name = draft.name.trim().replace(/\s+/g, " ");
     if (!name) { setAddErr("Type a name first."); return; }
     if (keys.has(slugify(name))) { setAddErr(`“${name}” is already on the list.`); return; }
-    if (entKeys.has(slugify(name))) { setAddErr(`“${name}” is in the Entourage: they're already counted and reply through their personal invite.`); return; }
+    if (entKeys.has(slugify(name))) { setAddErr(`“${name}” is in Candles & Roses: they're already counted and reply through their personal invite.`); return; }
     addMany([{ name, pax: draft.pax }]);
     setDraft({ name: "", pax: 1 }); setAddErr("");
     nameInput.current?.focus();

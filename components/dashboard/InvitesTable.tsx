@@ -133,12 +133,12 @@ export default function InvitesTable({ w, savedNames, origin, roles, onChange, o
                     <input value={it.nickname} placeholder={autoNickname(it.name) || "Nickname"} aria-label="Nickname" onChange={(e) => patch(i, { nickname: e.target.value })} />
                   </td>
                   <td className="db-c-role" data-label="Will you be">
-                    <input value={it.role} list={listId} placeholder="our Ninong" aria-label="Role" onChange={(e) => patch(i, { role: e.target.value })} />
+                    <input value={it.role} list={listId} placeholder="one of our 8 Candles" aria-label="Role" onChange={(e) => patch(i, { role: e.target.value })} />
                     {slot(it.role) || !it.role.trim() ? <small>{it.role.trim() ? groupLabel(it.role) : "Pick or type a role"}</small> : (
                       <small className="is-guest">
                         Guest only ·{" "}
                         <button type="button" className="db-inv-newrole" onClick={() => onAddRole(customRoleFrom(it.role))}
-                          title={`Add “${customRoleFrom(it.role).label}” as a role with its own heading in the Entourage`}>
+                          title={`Add “${customRoleFrom(it.role).label}” as a role with its own heading on the website`}>
                           + Make it a new role
                         </button>
                       </small>

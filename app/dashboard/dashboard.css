@@ -1,7 +1,7 @@
 /* ─── Dashboard ─── */
 .db, .db-login {
   --db-bg: #f5f0e8; --db-card: #fff; --db-line: #e6ddcf; --db-ink: #181818; --db-soft: #6d625a;
-  --db-brand: #511d29; --db-gold: #b39670; --db-ok: #2f6b45; --db-err: #a3342c;
+  --db-brand: #6c4f6e; --db-gold: #b39670; --db-ok: #2f6b45; --db-err: #a3342c;
   min-height: 100vh; background: var(--db-bg); color: var(--db-ink);
   font-family: var(--font-body); font-size: 16px; line-height: 1.5;
 }
@@ -734,7 +734,7 @@
 .db-btn-danger:hover:not(:disabled) { background: #8a2b24; border-color: #8a2b24; }
 .db-modal-wrap {
   --db-bg: #f5f0e8; --db-card: #fff; --db-line: #e6ddcf; --db-ink: #181818; --db-soft: #6d625a;
-  --db-brand: #511d29; --db-gold: #b39670; --db-ok: #2f6b45; --db-err: #a3342c;
+  --db-brand: #6c4f6e; --db-gold: #b39670; --db-ok: #2f6b45; --db-err: #a3342c;
   position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; padding: 24px;
   background: rgba(24, 18, 20, .5); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px);
   font-family: var(--font-body); font-size: 16px; line-height: 1.5; color: var(--db-ink); animation: dbFade .18s;
@@ -903,7 +903,7 @@
 
 /* full-screen viewer: top bar, the photo, actions along the bottom (big targets for thumbs) */
 .db-gp-view {
-  --db-brand: #511d29; --db-gold: #b39670; --db-ok: #2f6b45; --db-err: #a3342c; --db-line: #e6ddcf; --db-ink: #181818; --db-soft: #6d625a; /* rendered in <body>, outside the dashboard */
+  --db-brand: #6c4f6e; --db-gold: #b39670; --db-ok: #2f6b45; --db-err: #a3342c; --db-line: #e6ddcf; --db-ink: #181818; --db-soft: #6d625a; /* rendered in <body>, outside the dashboard */
   position: fixed; inset: 0; z-index: 58; /* under the delete dialog (60) */ display: flex; flex-direction: column;
   background: rgba(18, 9, 11, .96); color: #f5f0e8; font-family: var(--font-body); font-size: 16px; line-height: 1.5; animation: dbFade .18s;
 }

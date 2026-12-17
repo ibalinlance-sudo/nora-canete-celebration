@@ -58,7 +58,7 @@ export default function LayoutEditor({ order, hidden, inviteHidden, auto = {}, o
         <p className="db-hint db-layout-sum">{shown} of {list.length} sections on the site · drag to reorder on a computer, or use the arrows. Press <b>Save</b> to update the live site.</p>
         <p className="db-hint db-layout-sum"><b>View</b> opens that section on the live site (saved changes only). <b>Edit</b> takes you to where its content is changed.</p>
         <p className="db-hint db-layout-sum">
-          <b>Site</b> switches a section on or off everywhere. <b>Personal links</b> chooses what guests see when they open their personal invitation (“Will you be our Ninong?”) — {shownInvite} section{shownInvite === 1 ? "" : "s"} on those pages.
+          <b>Site</b> switches a section on or off everywhere. <b>Personal links</b> chooses what guests see when they open their personal invitation (“Will you be one of our 8 Candles?”) — {shownInvite} section{shownInvite === 1 ? "" : "s"} on those pages.
         </p>
         <div className="db-layout-cols" aria-hidden><span>Site</span><span>Personal links</span></div>
 

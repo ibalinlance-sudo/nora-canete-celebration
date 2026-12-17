@@ -75,7 +75,7 @@ export default function Seating({ rows, tables, origin, couple }: { rows: SeatRo
         </svg>
         <div>
           <h3>Door QR code</h3>
-          <p className="db-hint">Print it for the reception entrance. Guests scan it, type their name and see their table.</p>
+          <p className="db-hint">Print it for the venue entrance. Guests scan it, type their name and see their table.</p>
           <code>{url.replace(/^https?:\/\//, "")}</code>
           <div className="db-seat-actions">
             <button className="db-btn db-btn-primary" onClick={download}><Icon name="download" />Download sign (PNG)</button>

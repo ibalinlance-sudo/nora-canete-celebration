@@ -1,6 +1,6 @@
 "use client";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { defaultWedding, photoSlotInfo, slugify, type PhotoSlotKey, type Wedding } from "@/lib/wedding";
+import { defaultWedding, hostNames, photoSlotInfo, slugify, type PhotoSlotKey, type Wedding } from "@/lib/wedding";
 import { Area, Card, Grid, NumberField, ObjectList, PhotoGrid, PhotoPicker, Section, StringList, Text } from "./fields";
 import { Icon } from "./icons";
 import Rsvps from "./Rsvps";
@@ -19,8 +19,8 @@ import DressCodeEditor from "./DressCodeEditor";
 import StayEditor from "./StayEditor";
 
 const NAV = [
-  ["couple", "Couple & Date"], ["opening", "Opening"], ["layout", "Page Layout"], ["style", "Fonts & Colors"], ["venues", "Ceremony & Reception"], ["photos", "Photos & Video"], ["snap", "Snap & Share"], ["story", "Love Story"], ["stay", "Where to Stay"], ["dress", "Dress Code"],
-  ["entourage", "Entourage"], ["invites", "Personal Invites"], ["messages", "Messages"], ["rsvp", "Reminders"],
+  ["couple", "Celebrant & Date"], ["opening", "Opening"], ["layout", "Page Layout"], ["style", "Fonts & Colors"], ["venues", "Venue"], ["photos", "Photos & Video"], ["snap", "Snap & Share"], ["story", "Her Story"], ["stay", "Where to Stay"], ["dress", "Dress Code"],
+  ["entourage", "Candles & Roses"], ["invites", "Personal Invites"], ["messages", "Messages"], ["rsvp", "Reminders"],
   ["gifts", "Gifts"], ["music", "Music"], ["responses", "RSVP Responses"],
 ] as const;
 const SHORT: Partial<Record<Tab, string>> = { stay: "Stay", photos: "Photos", snap: "Snap", layout: "Layout", style: "Style", venues: "Venues", invites: "Invites", rsvp: "Reminders", responses: "Responses" };
@@ -115,8 +115,8 @@ export default function Dashboard({ initial, connected, invitesSource, sheetUrl,
           <div className="db-brand">
             <span className="db-mono" style={{ WebkitMaskImage: `url("${c.monogramImage}")`, maskImage: `url("${c.monogramImage}")` }} />
             <div>
-              <strong>{c.bride} &amp; {c.groom}</strong>
-              <small className="db-desk-only">Invitation dashboard</small>
+              <strong>{hostNames(c)}</strong>
+              <small className="db-desk-only">{c.occasionShort || c.occasion || "Celebration"} · Invitation dashboard</small>
               <small className={`db-mob-status db-status-${dirty ? "dirty" : status.kind === "err" ? "err" : "ok"}`}>
                 {status.kind === "saving" ? "Saving…" : dirty ? "Unsaved changes" : "All changes saved"}
               </small>
@@ -165,19 +165,19 @@ export default function Dashboard({ initial, connected, invitesSource, sheetUrl,
 
         <main className="db-main">
           {tab === "couple" && (
-            <Section id="couple" title="Couple & Date" desc="Names, wedding date and the monogram shown across the site.">
-              <Card title="The couple">
+            <Section id="couple" title="Celebrant & Date" desc="The celebrant’s name, the celebration date and the monogram shown across the site.">
+              <Card title="The celebrant">
                 <Grid>
-                  <Text label="Groom (short name)" value={c.groom} onChange={(v) => up((d) => { d.groom = v; })} />
-                  <Text label="Bride (short name)" value={c.bride} onChange={(v) => up((d) => { d.bride = v; })} />
-                  <Text label="Groom (full name)" value={c.groomFull} onChange={(v) => up((d) => { d.groomFull = v; })} />
-                  <Text label="Bride (full name)" value={c.brideFull} onChange={(v) => up((d) => { d.brideFull = v; })} />
+                  <Text label="Celebrant (short name)" value={c.groom} onChange={(v) => up((d) => { d.groom = v; })} />
+                  <Text label="Second name (optional)" value={c.bride} onChange={(v) => up((d) => { d.bride = v; })} />
+                  <Text label="Celebrant (full name)" value={c.groomFull} onChange={(v) => up((d) => { d.groomFull = v; })} />
+                  <Text label="Second full name (optional)" value={c.brideFull} onChange={(v) => up((d) => { d.brideFull = v; })} />
                   <Text label="Hashtag" value={c.hashtag} onChange={(v) => up((d) => { d.hashtag = v; })} />
                 </Grid>
               </Card>
               <Card title="Date">
                 <Grid>
-                  <Text label="Ceremony date & time (Philippine time)" type="datetime-local" value={toLocal(c.dateISO)}
+                  <Text label="Celebration date & time (Philippine time)" type="datetime-local" value={toLocal(c.dateISO)}
                     onChange={(v) => v && up((d) => { d.dateISO = fromLocal(v); d.dateLabel = labelFor(v); })} hint="Drives the countdown, calendar and add-to-calendar buttons." />
                   <Text label="Date as written" value={c.dateLabel} onChange={(v) => up((d) => { d.dateLabel = v; })} hint="Filled in automatically when you change the date." />
                 </Grid>
@@ -224,9 +224,9 @@ export default function Dashboard({ initial, connected, invitesSource, sheetUrl,
           )}
 
           {tab === "venues" && (
-            <Section id="venues" title="Ceremony & Reception">
+            <Section id="venues" title="Venue">
               {(["ceremony", "reception"] as const).map((k) => (
-                <Card key={k} title={k === "ceremony" ? "Ceremony" : "Reception"}>
+                <Card key={k} title={k === "ceremony" ? "The celebration" : "Second venue (optional)"}>
                   <Grid>
                     <Text label="Venue name" value={c[k].name} onChange={(v) => up((d) => { d[k].name = v; })} />
                     <Text label="Address / area" value={c[k].address} onChange={(v) => up((d) => { d[k].address = v; })} />
@@ -287,7 +287,7 @@ export default function Dashboard({ initial, connected, invitesSource, sheetUrl,
           {tab === "snap" && <SnapEditor c={c} up={up} connected={connected} />}
 
           {tab === "story" && (
-            <Section id="story" title="Love Story" desc="The timeline of chapters shown after the Save the Date video. Add, reorder or remove chapters, and change each photo.">
+            <Section id="story" title="Her Story" desc="The timeline of chapters shown after the Save the Date video. Add, reorder or remove chapters, and change each photo.">
               <Card title="Heading">
                 <Grid>
                   <Text label="Small heading" value={c.loveStory.eyebrow} onChange={(v) => up((d) => { d.loveStory.eyebrow = v; })} />
@@ -304,11 +304,11 @@ export default function Dashboard({ initial, connected, invitesSource, sheetUrl,
           {tab === "dress" && <DressCodeEditor c={c} up={up} connected={connected} />}
 
           {tab === "entourage" && (
-            <Section id="entourage" title="Entourage"
-              desc="Everyone here also has a personal invite, so adding or renaming someone here updates Personal Invites too. Only Approved people appear in the Entourage on the website.">
+            <Section id="entourage" title="Candles & Roses"
+              desc="Everyone here also has a personal invite, so adding or renaming someone here updates Personal Invites too. Only Approved people appear in the Candles & Roses section on the website.">
               <SheetNotice source={invitesSource} />
               <Card>
-                <Text label="Families (shown under “The Entourage”)" value={c.entourageFamilies ?? ""} placeholder="e.g. Vallejo – Lamela"
+                <Text label="Families (shown under the heading)" value={c.entourageFamilies ?? ""} placeholder="e.g. Vallejo – Lamela"
                   onChange={(v) => up((d) => { d.entourageFamilies = v; })} hint="The two families’ surnames. Leave empty to hide the line." />
               </Card>
               <EntourageEditor w={c} onChange={setInvites} />
@@ -317,32 +317,31 @@ export default function Dashboard({ initial, connected, invitesSource, sheetUrl,
 
           {tab === "invites" && (
             <Section id="invites" title="Personal Invites"
-              desc="Each person gets their own link that opens a personal letter (“Hello, Tito Orly … Will you be our Ninong?”). The list is stored in the “Invites” tab of your Google Sheet. An entourage role adds the person to the Entourage, and they appear on the website once their status is Approved.">
+              desc="Each person gets their own link that opens a personal letter (“Dear Angela … Will you be one of our 8 Candles?”). The list is stored in the “Invites” tab of your Google Sheet. A role such as “one of our 8 Candles” adds the person to Candles & Roses, and they appear on the website once their status is Approved.">
               <SheetNotice source={invitesSource} />
               <InvitesTable w={c} savedNames={savedNames} origin={origin} roles={roles} onChange={setInvites} onAddRole={addRole} />
               <Card title="Roles">
                 <p className="db-hint">
-                  Built in: Ninong, Ninang, Best Man, Maid of Honor, Groom’s &amp; Bride’s Squad, Bearers and Flower Girls.
-                  Add your own below. Anyone whose role matches gets their own heading in the Entourage (once Approved).
+                  Each role below gets its own heading on the website (for example 8 Candles and 8 Roses), and anyone whose
+                  role matches is listed under it once Approved.
                 </p>
                 <ObjectList label="Your own roles" items={c.customRoles ?? []} addLabel="Add role"
                   onChange={(v) => up((d) => { d.customRoles = v; })}
                   make={() => ({ label: "", ask: "" })} titleOf={(it) => it.label || "New role"} subOf={(it) => it.ask && `“Will you be ${it.ask}?”`}
-                  fields={[{ key: "label", label: "Heading in the Entourage", hint: "e.g. Candle Sponsors" }, { key: "ask", label: "Role (Will you be …?)", hint: "e.g. our candle sponsor" }]} />
+                  fields={[{ key: "label", label: "Heading on the website", hint: "e.g. 8 Candles" }, { key: "ask", label: "Role (Will you be …?)", hint: "e.g. one of our 8 Candles" }]} />
                 <div className="db-role-quick">
                   <span className="db-label">Quick add</span>
-                  {["our candle sponsor", "our veil sponsor", "our cord sponsor", "our coin sponsor", "our Bible reader", "our offertory sponsor"]
-                    .map(customRoleFrom).filter((r) => !(c.customRoles ?? []).some((x) => roleCore(x.ask) === roleCore(r.ask)))
+                  {[{ label: "8 Candles", ask: "one of our 8 Candles" }, { label: "8 Roses", ask: "one of our 8 Roses" }, ...["our host", "our speaker", "our prayer leader"].map(customRoleFrom)].filter((r) => !(c.customRoles ?? []).some((x) => roleCore(x.ask) === roleCore(r.ask)))
                     .map((r) => <button key={r.ask} type="button" className="db-chip" onClick={() => addRole(r)}>+ {r.label}</button>)}
                 </div>
               </Card>
               <Card title="Letter" aside={
                 <button className="db-btn db-btn-ghost" onClick={() => window.confirm("Replace the letter paragraphs and role paragraphs with the suggested wording?") &&
                   up((d) => { d.letter.lines = [...defaultWedding.letter.lines]; d.letter.notes = { ...defaultWedding.letter.notes }; })}>Use suggested wording</button>}>
-                <p className="db-hint">The letter opens with “Dear {"{nickname}"},”, then these paragraphs, then a paragraph for their role, then the question: “Will you be our Ninong?” with Yes / No buttons.</p>
+                <p className="db-hint">The letter opens with “Dear {"{nickname}"},”, then these paragraphs, then a paragraph for their role, then the question: “Will you be one of our 8 Candles?” with Yes / No buttons.</p>
                 <StringList label="Paragraphs" multiline items={c.letter.lines} onChange={(v) => up((d) => { d.letter.lines = v; })} addLabel="Add paragraph" />
                 <div className="db-grid db-grid-2">
-                  {([["sponsors", "For ninongs & ninangs"], ["honor", "For best man & maid of honor"], ["squad", "For the groom’s & bride’s squads"], ["little", "For bearers & flower girls"]] as const).map(([k, label]) => (
+                  {([["special", "For their role (Candles, Roses and your other roles)"]] as const).map(([k, label]) => (
                     <Area key={k} label={label} rows={4} value={c.letter.notes?.[k] ?? ""} onChange={(v) => up((d) => { d.letter.notes = { ...defaultWedding.letter.notes, ...d.letter.notes, [k]: v }; })} />
                   ))}
                 </div>
@@ -412,12 +411,12 @@ export default function Dashboard({ initial, connected, invitesSource, sheetUrl,
                   onChange={(v) => up((d) => { d.music = v; })} hint="TikTok/YouTube links can't be played on the site — download the song as an MP3 first." />
                 {c.music !== defaultWedding.music && (
                   <div className="db-music-default">
-                    <p className="db-hint">The site also comes with <b>Walong Bilyon (Wedding Version)</b>, which is too large to upload here.</p>
-                    <button className="db-btn" onClick={() => up((d) => { d.music = defaultWedding.music; })}><Icon name="music" />Use Walong Bilyon</button>
+                    <p className="db-hint">The site also comes with its own default song, which is too large to upload here.</p>
+                    <button className="db-btn" onClick={() => up((d) => { d.music = defaultWedding.music; })}><Icon name="music" />Use the default song</button>
                   </div>
                 )}
               </Card>
-              <Card title="Wedding playlist">
+              <Card title="Playlist">
                 <p className="db-hint">Paste YouTube links of your favourite songs. Guests can play them from the <b>Playlist</b> section — the background song pauses while one plays and continues when they pause or stop. The section stays hidden until at least one valid link is added.</p>
                 <Area label="Intro" rows={2} value={c.playlist?.intro ?? ""} onChange={(v) => up((d) => { d.playlist = { ...defaultWedding.playlist, ...d.playlist, intro: v }; })} />
                 <ObjectList label="Songs" items={c.playlist?.songs ?? []} addLabel="Add song"

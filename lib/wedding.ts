@@ -38,9 +38,10 @@ export const defaultWedding = {
     title: "Nora Cañete’s 80th Birthday · January 16, 2027 · A Most Splendid Celebration",
     description: "You are cordially invited to a most splendid celebration of Nora Cañete’s 80th birthday on Saturday, January 16, 2027, 4:00 PM – 9:00 PM at The Seves Hotel and Resort, Guis-Guis, Sariaya, Quezon. Open your invitation and kindly RSVP.",
     // link preview shown in Messenger, Viber, WhatsApp, iMessage… (a card in the site's colours)
-    // public/og/Linkpreview.png, served as a 1200 × 630 JPEG (the size Messenger, Viber and WhatsApp load most reliably).
-    // Changed the picture? Give the new file a new name too: Messenger keeps old previews cached per image URL.
-    image: "/og/linkpreview-1200.jpg",
+    // public/og/nora-80th-preview.jpg (a copy of public/og/linkpreview-1200.jpg), 1200 × 630 JPEG — the size Messenger,
+    // Viber and WhatsApp load most reliably. Changed the picture? Give the new file a new name too: Messenger keeps old
+    // previews cached per image URL.
+    image: "/og/nora-80th-preview.jpg",
     imageWidth: 1200, // the real size of the picture above, sent with the preview so apps can lay it out before loading it
     imageHeight: 630,
   },

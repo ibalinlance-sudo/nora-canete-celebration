@@ -26,7 +26,7 @@ export default function OpeningEditor({ c, up, connected }: { c: Wedding; up: Up
   return (
     <Section id="opening" title="Opening" desc="The envelope screen guests see first: its words, photos, background collage and decorations.">
       <p className="db-hint">
-        The couple&apos;s names and the date come from <b>Couple &amp; Date</b>; the time and church on the card come from <b>Ceremony &amp; Reception</b>.{" "}
+        The celebrant&apos;s name and the date come from <b>Celebrant &amp; Date</b>; the time and place on the card come from <b>Venue</b>.{" "}
         <a href="/" target="_blank" rel="noreferrer" className="db-inline-link">Open the site <Icon name="external" size={14} /></a> to see the envelope (save first).
       </p>
 
@@ -38,7 +38,7 @@ export default function OpeningEditor({ c, up, connected }: { c: Wedding; up: Up
           <Text label="Card — second line" value={o.to} onChange={(v) => set({ to: v })} />
           <Text label="Button" value={o.button} onChange={(v) => set({ button: v })} placeholder="View Invitation" />
           <Text label="Countdown words" value={o.countText} onChange={(v) => set({ countText: v })} hint={`Shown as “48 days ${o.countText || "…"}”.`} />
-          <Text label="On the wedding day" value={o.todayText} onChange={(v) => set({ todayText: v })} />
+          <Text label="On the day of the celebration" value={o.todayText} onChange={(v) => set({ todayText: v })} />
         </Grid>
         <label className="db-check">
           <input type="checkbox" checked={o.countdown !== false} onChange={(e) => set({ countdown: e.target.checked })} />
@@ -46,27 +46,27 @@ export default function OpeningEditor({ c, up, connected }: { c: Wedding; up: Up
         </label>
         <label className="db-check">
           <input type="checkbox" checked={o.showTime !== false} onChange={(e) => set({ showTime: e.target.checked })} />
-          <span>Show the ceremony time on the card</span>
+          <span>Show the time on the card</span>
         </label>
         <label className="db-check">
           <input type="checkbox" checked={o.showVenue !== false} onChange={(e) => set({ showVenue: e.target.checked })} />
-          <span>Show the church name on the card (only with two photos — the centre photo covers it)</span>
+          <span>Show the venue name on the card (only with two photos — the centre photo covers it)</span>
         </label>
       </Card>
 
       <Card title="Lower part of the card">
         <p className="db-hint">Seen while the card is drawn out of the envelope, and when it pops up after “{o.button || "View Invitation"}”.</p>
         <Grid>
-          <Text label="Line under the ornament" value={o.cardNote} onChange={(v) => set({ cardNote: v })} placeholder="Reception to follow" hint="Leave empty to hide it." />
+          <Text label="Line under the ornament" value={o.cardNote} onChange={(v) => set({ cardNote: v })} placeholder="Dinner to follow" hint="Leave empty to hide it." />
           <Text label="Closing line (script)" value={o.cardClosing} onChange={(v) => set({ cardClosing: v })} placeholder="We can't wait to celebrate with you" hint="At the bottom of the card. Leave empty to hide it." />
         </Grid>
         <label className="db-check">
           <input type="checkbox" checked={o.showReception !== false} onChange={(e) => set({ showReception: e.target.checked })} />
-          <span>Show the reception venue ({c.reception.name || "set it in Ceremony & Reception"})</span>
+          <span>Show the second venue ({c.reception.name || "set it in Venue"})</span>
         </label>
         <label className="db-check">
           <input type="checkbox" checked={o.showHashtag !== false} onChange={(e) => set({ showHashtag: e.target.checked })} />
-          <span>Show the hashtag ({c.hashtag || "set it in Couple & Date"})</span>
+          <span>Show the hashtag ({c.hashtag || "set it in Celebrant & Date"})</span>
         </label>
       </Card>
 
