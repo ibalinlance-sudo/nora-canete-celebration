@@ -1,12 +1,19 @@
 "use client";
-import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+// "A Life in Frames": two rows of framed prints gliding past each other, with a gold ribbon running between them.
+// Tap a print to see the whole photo. The rows only move while the section is on screen, and rest under the pointer.
+// Styles: "Gallery & lightbox" in app/styles/extras.css. Photos and captions: lib/gallery.ts
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useWedding } from "./WeddingProvider";
-import { GALLERY, galleryPhoto } from "@/lib/gallery";
+import { GALLERY, galleryPhoto, type GalleryPhoto } from "@/lib/gallery";
+import { Butterfly } from "./Butterflies";
 import { IconCopy } from "./Icons";
 import { useToast, copyText } from "./useToast";
 
-const FIRST = 12; // photos shown before "See all"
+const RIBBON = ["Grace", "Laughter", "Love", "Family", "Kindness", "Joy", "Eighty Splendid Years"];
+const PER_ROW = 8; // a row shorter than this repeats its photos, so it always fills the screen
+
+type Print = GalleryPhoto & { i: number }; // i = place in the full list, for the lightbox
 
 // photos never shown in "A Life in Frames", even if they are in the gallery list
 const HIDDEN = new Set([
@@ -21,15 +28,22 @@ const isHidden = (src: string) => {
 export default function Gallery() {
   const [idx, setIdx] = useState<number | null>(null);
   const wedding = useWedding();
-  const [all, setAll] = useState(false);
   const saved = wedding.photos.gallery;
   const photos = useMemo(() => (saved?.length ? saved : GALLERY).filter((s) => !isHidden(s)).map(galleryPhoto), [saved]);
-  // until "See all": a dozen spread evenly over the years, not just the oldest ones
-  const shown = useMemo(() => {
-    const every = photos.map((_, i) => i);
-    if (all || photos.length <= FIRST) return every;
-    return Array.from({ length: FIRST }, (_, k) => Math.round((k * (photos.length - 1)) / (FIRST - 1)));
-  }, [all, photos]);
+  // dealt out in turn to the two rows; with only a few photos, both rows show them all
+  const rows = useMemo(() => {
+    const every: Print[] = photos.map((p, i) => ({ ...p, i }));
+    const pair = every.length < PER_ROW ? [every, [...every].reverse()] : [every.filter((_, k) => k % 2 === 0), every.filter((_, k) => k % 2 === 1)];
+    return pair.map((row) => (row.length ? Array.from({ length: Math.ceil(PER_ROW / row.length) }, () => row).flat() : row));
+  }, [photos]);
+  const stage = useRef<HTMLDivElement>(null);
+  const [near, setNear] = useState(false);
+  useEffect(() => {
+    if (!stage.current) return;
+    const io = new IntersectionObserver(([e]) => setNear(e.isIntersecting), { rootMargin: "500px 0px" });
+    io.observe(stage.current);
+    return () => io.disconnect();
+  }, []);
   const swipe = useRef<number | null>(null);
   const toast = useToast();
   const go = useCallback((d: number) => setIdx((i) => (i === null ? i : (i + d + photos.length) % photos.length)), [photos.length]);
@@ -47,12 +61,14 @@ export default function Gallery() {
   }, [idx, go]);
 
   return (
-    <section id="gallery" className="section">
+    <section id="gallery" className="section gallery">
       <div className="container">
-        <header className="sec-head reveal">
+        <header className="gm-head reveal">
           <p className="eyebrow">Through the years</p>
-          <h2 className="title">A Life in <em>Frames</em></h2>
-          <div className="rule" />
+          <span className="gm-fly"><Butterfly tone="gold" /></span>
+          <h2 className="gm-title">A Life in Frames</h2>
+          <p className="gm-script">eighty beautiful years</p>
+          <p className="gm-intro">The faces, places and everyday joys that have filled eight wonderful decades.</p>
         </header>
         {wedding.hashtag && (
           <div className="gal-tag reveal">
@@ -66,25 +82,16 @@ export default function Gallery() {
             </p>
           </div>
         )}
-        <div className="gallery-grid">
-          {shown.map((i) => {
-            const p = photos[i];
-            return (
-              <button key={p.src} type="button" className="g-item" style={{ "--r": p.w && p.h ? (p.w / p.h).toFixed(4) : 1 } as CSSProperties} onClick={() => setIdx(i)} aria-label={`Open photo ${i + 1}${p.year ? `, ${p.year}` : ""}`}>
-                <img src={p.thumb} width={p.w} height={p.h} alt="" loading="lazy" decoding="async" />
-                {p.year && <span className="g-year">{p.year}</span>}
-              </button>
-            );
-          })}
+      </div>
+
+      <div ref={stage} className={`gm-stage${near ? " is-near" : ""}${idx !== null ? " is-held" : ""}`}>
+        <Row prints={rows[0]} near={near} onOpen={setIdx} />
+        <div className="gm-ribbon" aria-hidden>
+          <div className="gm-track">
+            {[0, 1, 2, 3].map((c) => <span key={c} className="gm-words">{RIBBON.map((w) => <span key={w}>{w}</span>)}</span>)}
+          </div>
         </div>
-        {photos.length > FIRST && (
-          <p className="g-more">
-            <button type="button" className="btn" aria-expanded={all} onClick={() => {
-              if (all) document.getElementById("gallery")?.scrollIntoView();
-              setAll(!all);
-            }}>{all ? "Show fewer" : `See all ${photos.length} photos`}</button>
-          </p>
-        )}
+        <Row prints={rows[1]} near={near} onOpen={setIdx} back />
       </div>
 
       {/* on <body>, so the menu bar never covers the close button */}
@@ -100,11 +107,35 @@ export default function Gallery() {
           <button className="lb-btn lb-close" aria-label="Close" onClick={() => setIdx(null)}>✕</button>
           <button className="lb-btn lb-prev" aria-label="Previous" onClick={(e) => { e.stopPropagation(); go(-1); }}>‹</button>
           <button className="lb-btn lb-next" aria-label="Next" onClick={(e) => { e.stopPropagation(); go(1); }}>›</button>
-          <div className="lb-count">{photos[idx].year && `${photos[idx].year} · `}{idx + 1} / {photos.length}</div>
+          <div className="lb-count">{photos[idx].caption && `${photos[idx].caption} · `}{idx + 1} / {photos.length}</div>
         </div>,
         document.body,
       )}
       {toast.node}
     </section>
+  );
+}
+
+/** One moving row. The second copy only closes the loop, so it is hidden from screen readers and the Tab key. */
+function Row({ prints, near, back, onOpen }: { prints: Print[]; near: boolean; back?: boolean; onOpen: (i: number) => void }) {
+  return (
+    <div className={`gm-row${back ? " is-back" : ""}`} onBlur={(e) => { e.currentTarget.scrollLeft = 0; }}
+      onFocus={(e) => {
+        const card = e.target; // reached with the Tab key: the row stops (see the styles), then the print is brought into view
+        if (card.matches(":focus-visible")) requestAnimationFrame(() => card.scrollIntoView({ block: "nearest", inline: "center", behavior: "instant" }));
+      }}>
+      <div className="gm-track">
+        {[0, 1].map((copy) => (
+          <div key={copy} className="gm-set" aria-hidden={copy > 0}>
+            {prints.map((p, k) => (
+              <button key={k} type="button" className="gm-card" tabIndex={copy ? -1 : undefined} onClick={() => onOpen(p.i)} aria-label={`Open photo: ${p.caption ?? p.i + 1}`}>
+                <img src={p.thumb} width={520} height={520} alt="" loading={near ? "eager" : "lazy"} decoding="async" draggable={false} />
+                <span className="gm-cap">{p.caption ?? "A Cherished Moment"}</span>
+              </button>
+            ))}
+          </div>
+        ))}
+      </div>
+    </div>
   );
 }

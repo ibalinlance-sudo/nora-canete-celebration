@@ -154,7 +154,7 @@
 .cover.is-leaving .cover-marquee::after { opacity: 0; }
 .cover-marquee.is-dropping { background: none; }
 .is-dropping .cm-row { overflow: visible; }
-.is-dropping .cm-photo { box-shadow: 0 0 0 1px var(--gold), 0 10px 26px rgba(52, 40, 52, 0.28); }
+.is-dropping .cm-photo { box-shadow: 0 0 0 1px var(--gold); } /* each photo's shadow grows as it lifts off */
 .cm-row { position: relative; min-height: 0; overflow: hidden; }
 .cm-row:nth-child(1) { z-index: 4; } .cm-row:nth-child(2) { z-index: 3; } .cm-row:nth-child(3) { z-index: 2; } .cm-row:nth-child(4) { z-index: 1; }
 .cover-marquee::after { z-index: 5; }
@@ -163,6 +163,7 @@
 .cm-row:nth-child(3) .cm-track { animation-duration: 75s; }
 .cm-set { display: flex; flex: none; gap: 1px; height: 100%; padding-right: 1px; }
 .cm-photo { flex: none; height: 100%; overflow: hidden; background: var(--ivory); }
+.cm-photo picture { display: contents; }
 .cm-photo img { display: block; width: auto; height: 100%; max-width: none; }
 /* a soft ivory halo so the words stay readable whatever photo passes behind them */
 .cover-head p, .cover-when p, .cover-count { text-shadow: 0 0 3px var(--ivory), 0 0 7px var(--ivory), 0 0 14px var(--ivory), 0 0 22px var(--ivory); }

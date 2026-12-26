@@ -13,7 +13,8 @@ export default function Corners({ at, size = "md", drift = 0.05, still = false }
       {at.map((c) => (
         <span key={c} className={`corner corner-${c} corner-${size}${still ? " corner-still" : ""}`} data-parallax={still ? undefined : c[0] === "t" ? drift : -drift} aria-hidden>
           <span className="corner-sway">
-            <img className={`corner-img${still ? "" : " reveal"}`} src={`/decoration/corner-${c}.webp`} alt="" width={SIZE[c][0]} height={SIZE[c][1]} loading="lazy" decoding="async" />
+            <img className={`corner-img${still ? "" : " reveal"}`} src={`/decoration/corner-${c}.webp`}
+              srcSet={`/decoration/corner-${c}-sm.webp 560w, /decoration/corner-${c}.webp 1100w`} sizes="(max-width: 899px) 180px, 340px" alt="" width={SIZE[c][0]} height={SIZE[c][1]} loading="lazy" decoding="async" />
           </span>
         </span>
       ))}

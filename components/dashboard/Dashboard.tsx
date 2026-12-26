@@ -278,7 +278,7 @@ export default function Dashboard({ initial, connected, invitesSource, sheetUrl,
               </Card>
               <Card title="Gallery">
                 <PhotoGrid label="Gallery photos" items={c.photos.gallery} enabled={connected} onChange={(v) => up((d) => { d.photos.gallery = v; })}
-                  hint="Shown in the “A Life in Frames” gallery section. Leave empty to use the built-in album photos. Select several files at once to add them together." />
+                  hint="Shown in the “A Life in Frames” gallery section. Leave empty to use the 21 built-in photos. Select several files at once to add them together." />
               </Card>
               <p className="db-hint">The envelope&apos;s photos and the background collage are in the <b>Opening</b> tab.</p>
             </Section>
