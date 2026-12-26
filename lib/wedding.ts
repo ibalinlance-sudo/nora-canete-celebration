@@ -1,4 +1,5 @@
 import { DEFAULT_ORDER } from "./sections";
+import { GALLERY } from "./gallery";
 import type { CustomFont, FontRole, Sizes } from "./theme";
 // ─────────────────────────────────────────────────────────────
 //  ALL INVITATION CONTENT LIVES HERE — edit this file per client.
@@ -284,7 +285,7 @@ export const defaultWedding = {
     order: ["letter", "invitation", "savedate", "venues", "dresscode", "story", "entourage", "video", "playlist", "stay", "explore",
       "gallery", "snap", "moments", "rsvp", "wishes", "reminders", "gifts", "thanks"].filter((k) => (DEFAULT_ORDER as string[]).includes(k)) as string[],
     // photo-led sections (and the life story, until it is written) start switched off (dashboard → Page Layout)
-    hidden: ["stay", "explore", "gallery", "story"] as string[],
+    hidden: ["stay", "explore", "story"] as string[],
     // sections left out on personal invite links (?to=…). RSVP by default: their Yes/No on the letter is their reply.
     inviteHidden: ["rsvp"] as string[],
   },
@@ -332,7 +333,7 @@ export const defaultWedding = {
       card: {}, envLeft: {}, envRight: {}, envCenter: {},
     } as Record<PhotoSlotKey, PhotoSlot>,
     savedateSlides: [] as string[],
-    gallery: [] as string[],
+    gallery: GALLERY as string[], // lib/gallery.ts
     heroSlides: [] as { m?: string; d?: string }[],
     collage: [] as string[],
   },
