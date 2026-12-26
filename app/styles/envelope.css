@@ -3,7 +3,7 @@
    Stages on .cover (timings match open() / proceed() in components/Opening.tsx):
    is-closed → is-opening (seal lifts, flap folds back, 1s) → is-rising (long card drawn out, 1.7s)
    → is-ready (waits for "View Invitation") → is-leaving (the card's words fade, the envelope sinks away, the blank card
-   settles and dissolves, then the backdrop fades into the hero, 1.9s).
+   settles and dissolves, the photos stop, then drop one by one off the hero, 4s: components/CoverMarquee.tsx).
    Card geometry, in envelope heights (H): top 0.04H, height 1.95H, drawn out by 1.42H (its foot stays in the pocket). */
 
 .cover {
@@ -23,9 +23,12 @@
     radial-gradient(ellipse 55% 45% at 100% 100%, color-mix(in srgb, var(--lavender) 34%, transparent), transparent 70%),
     var(--damask-soft) center / 72px,
     var(--leaf-cream);
-  transition: opacity 0.9s var(--ease) 0.9s, visibility 0s linear 1.8s;
 }
-.cover.is-leaving { opacity: 0; visibility: hidden; }
+/* leaving: only the photos cover the page now; as they drop, the Home section shows behind them */
+.cover.is-leaving { background: none; }
+.cover::after, .cover-motes, .env-bflies { transition: opacity 0.8s var(--ease); }
+.cover.is-leaving::after, .cover.is-leaving .cover-motes, .cover.is-leaving .env-bflies { opacity: 0; }
+@media (prefers-reduced-motion: reduce) { .cover.is-leaving { opacity: 0; } }
 
 .cover-scene { display: flex; flex-direction: column; align-items: center; gap: clamp(22px, 4.5vh, 40px); width: 100%; text-align: center; }
 /* backwards, not both: a held animation would override the opening transitions */
@@ -133,6 +136,54 @@
   100% { transform: translate(44%, 92%) rotate(30deg); opacity: 0; }
 }
 
+/* ─── Photo marquee (components/CoverMarquee.tsx) ─── */
+/* rows of photos filling the screen behind the envelope (three; four and softly blurred on phones),
+   each sliding the opposite way to the next; it keeps going behind the opened card; on "View Invitation" it stops and the photos drop away */
+.cover-marquee {
+  position: absolute; inset: 0; overflow: hidden; pointer-events: none;
+  z-index: 0; isolation: isolate; /* keeps the rows' own stacking inside, always behind the envelope and the words */
+  display: grid; grid-auto-rows: minmax(0, 1fr); gap: 1px; background: var(--gold); /* shows through the 1px gaps as a fine gold line */
+}
+/* an ivory veil: light at the edges so the photos show, fuller in the middle behind the words */
+.cover-marquee::after {
+  content: ""; position: absolute; inset: 0;
+  background: radial-gradient(ellipse 75% 62% at 50% 50%, color-mix(in srgb, var(--ivory) 80%, transparent) 0%, color-mix(in srgb, var(--ivory) 62%, transparent) 60%, color-mix(in srgb, var(--ivory) 34%, transparent) 100%);
+}
+/* the finale: the veil lifts, the photos come clear, then each falls in front of the rows below it */
+.cover-marquee::after { transition: opacity 0.9s var(--ease) 0.2s; }
+.cover.is-leaving .cover-marquee::after { opacity: 0; }
+.cover-marquee.is-dropping { background: none; }
+.is-dropping .cm-row { overflow: visible; }
+.is-dropping .cm-photo { box-shadow: 0 0 0 1px var(--gold), 0 10px 26px rgba(52, 40, 52, 0.28); }
+.cm-row { position: relative; min-height: 0; overflow: hidden; }
+.cm-row:nth-child(1) { z-index: 4; } .cm-row:nth-child(2) { z-index: 3; } .cm-row:nth-child(3) { z-index: 2; } .cm-row:nth-child(4) { z-index: 1; }
+.cover-marquee::after { z-index: 5; }
+.cm-track { display: flex; width: max-content; height: 100%; animation: cmSlide 70s linear infinite; will-change: transform; }
+.cm-row:nth-child(even) .cm-track { animation-direction: reverse; animation-duration: 80s; }
+.cm-row:nth-child(3) .cm-track { animation-duration: 75s; }
+.cm-set { display: flex; flex: none; gap: 1px; height: 100%; padding-right: 1px; }
+.cm-photo { flex: none; height: 100%; overflow: hidden; background: var(--ivory); }
+.cm-photo img { display: block; width: auto; height: 100%; max-width: none; }
+/* a soft ivory halo so the words stay readable whatever photo passes behind them */
+.cover-head p, .cover-when p, .cover-count { text-shadow: 0 0 3px var(--ivory), 0 0 7px var(--ivory), 0 0 14px var(--ivory), 0 0 22px var(--ivory); }
+.cover-foot { position: relative; }
+.cover-foot::before {
+  content: ""; position: absolute; inset: -20px -70px -26px; z-index: -1; pointer-events: none;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--ivory) 85%, transparent), color-mix(in srgb, var(--ivory) 60%, transparent) 60%, transparent);
+}
+/* one photo set slides by, then the loop starts over on its identical copy */
+.cover-marquee { --cm-shift: -50%; }
+.cm-set:nth-child(3) { display: none; }
+@media (max-width: 899px) {
+  .cm-wide { display: none; }
+  .cm-phone .cm-track { animation-duration: 55s; }
+  .cm-phone .cm-row:nth-child(even) .cm-track { animation-duration: 62s; }
+  .cm-phone img { filter: blur(1.5px); transform: scale(1.04); transition: filter 0.8s var(--ease) 0.2s; }
+  .cover.is-leaving .cm-phone img { filter: blur(0); } /* on each photo, not the moving row, so scrolling stays smooth */
+}
+@media (min-width: 900px) { .cm-phone { display: none; } .cover-marquee { --cm-shift: -33.3333%; } .cm-set:nth-child(3) { display: flex; } }
+@keyframes cmSlide { from { transform: translateX(0); } to { transform: translateX(var(--cm-shift)); } }
+
 /* ─── Light ─── */
 /* motes drifting up behind everything, the whole time the envelope is up */
 .cover-motes { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
@@ -207,7 +258,7 @@
 .cover.is-ready .env-card:hover { transform: translateY(calc(-72.8% - 5px)); }
 /* leaving: the words leave the card first, then the blank card settles into the middle, grows a touch and dissolves,
    so the hero rises onto clean paper (never two sets of names at once) */
-.cover.is-leaving .env-card { transform: translateY(-61.8%) scale(1.06); opacity: 0; transition: transform 1.6s var(--ease), opacity 0.9s var(--ease) 0.45s; }
+.cover.is-leaving .env-card { transform: translateY(-61.8%) scale(1.06); opacity: 0; transition: transform 1.2s var(--ease), opacity 0.7s var(--ease) 0.25s; }
 .env-card-in { transition: opacity 0.45s var(--ease); }
 .cover.is-leaving .env-card-in { opacity: 0; }
 

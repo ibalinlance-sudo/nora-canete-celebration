@@ -4,6 +4,7 @@ import { findInvite } from "@/lib/wedding";
 import { weekdayOf } from "@/lib/date";
 import { useHiddenSections, useWedding } from "./WeddingProvider";
 import Monogram from "./Monogram";
+import { DROP_AT, DROP_DONE } from "./CoverMarquee";
 import IntroScene, { type Stage } from "./IntroScene";
 import { menuSections } from "@/lib/sections";
 import { Butterfly } from "./Butterflies";
@@ -126,14 +127,14 @@ export default function Opening() {
     later(2700, "ready");
   };
 
-  // "View Invitation" (or a tap on the card): the card's words fade, the envelope sinks away, the blank card
-  // dissolves, and the hero begins its entrance underneath as the backdrop fades
+  // "View Invitation" (or a tap on the card): the card's words fade, the envelope sinks away, the moving
+  // photos stop, then drop one by one while the hero makes its entrance behind them (components/CoverMarquee.tsx)
   const proceed = () => {
     if (stage !== "ready") return;
     setStage("leaving");
     const still = calm();
-    timers.current.push(setTimeout(() => window.dispatchEvent(new Event("wedding:reveal")), still ? 0 : 1250));
-    later(still ? 250 : 1900, "open");
+    timers.current.push(setTimeout(() => window.dispatchEvent(new Event("wedding:reveal")), still ? 0 : DROP_AT));
+    later(still ? 250 : DROP_DONE + 50, "open");
   };
 
   // The cover button starts the song. If that is blocked,

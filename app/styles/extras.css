@@ -197,41 +197,61 @@
 .snap .snap-upqr { gap: 6px; margin-top: 2px; padding-top: 12px; border-top-color: color-mix(in srgb, var(--gold) 25%, transparent); }
 .snap .snap-upqr .snap-qr { width: 92px; }
 .snap .snap-upqr-note { font-size: 13px; }
-/* phones: one slim tile per step, set as a row — the step's heading on the left-aligned line, its controls beside or
-   under it — so the whole card fits in about one screen; the upload QR (for another phone or the venue) is left out */
+/* scan and share are separate tiles on desktop; phones merge them into one */
+.snap-duo { display: contents; }
+.snap-merged-only { display: none; }
+/* phones: two tiles, "Scan & Share" and "Upload", each with its QR (and Save QR) on the left and the content beside it */
 @media (max-width: 859px) {
+  .snap { --snap-qr: clamp(88px, 40%, 320px); }
   .snap-inner.sage-card { padding: 30px 14px 18px; }
   .snap .snap-head { margin-bottom: 18px; }
   .snap .snap-title { font-size: clamp(38px, 11vw, 46px); }
   .snap .snap-intro { margin-top: 6px; font-size: 14.5px; line-height: 1.5; }
   .snap .snap-panel { gap: 10px; }
-  .snap .snap-col { align-items: stretch; gap: 10px; padding: 14px 14px; text-align: left; border-radius: 12px; }
-  .snap .snap-colhead { display: grid; grid-template-columns: auto 1fr; align-items: baseline; gap: 0 8px; text-align: left; }
-  .snap .snap-num { grid-row: 1 / 3; align-self: start; min-width: 22px; padding-top: 3px; font-size: 14px; }
-  .snap .snap-colhead h3 { font-size: 19px; line-height: 1.2; }
-  .snap .snap-colhead p { grid-column: 2; font-size: 13px; line-height: 1.35; }
-  /* scan: the QR on the left, the heading and "Save QR" beside it */
-  .snap .snap-col.is-scan { display: grid; grid-template-columns: auto 1fr; grid-template-areas: "qr head" "qr link"; align-items: center; gap: 4px 14px; }
-  .snap .is-scan .snap-colhead { grid-area: head; align-self: end; }
-  .snap .is-scan .snap-qr { grid-area: qr; width: 86px; padding: 4px; }
-  .snap .is-scan .snap-link { grid-area: link; align-self: start; justify-self: start; margin-left: 30px; }
-  /* share: the icons in one row, the button full width */
-  .snap .snap-socials { flex-wrap: wrap; justify-content: flex-start; gap: 6px; padding-left: 30px; }
-  .snap .snap-socials a, .snap .snap-socials button { width: 34px; height: 34px; }
-  .snap .snap-socials svg { width: 16px; height: 16px; }
-  .snap .snap-btn { justify-content: center; min-height: 36px; margin-left: 30px; font-size: 10px; letter-spacing: 0.16em; }
-  .snap .snap-tag { margin-left: 30px; align-self: flex-start; }
-  /* upload: name and the photo button full width */
-  .snap .is-upload .snap-name, .snap .is-upload .snap-drop, .snap .is-upload .snap-sending { width: auto; max-width: none; margin-left: 30px; }
-  .snap .is-upload .snap-name { padding: 8px 12px; font-size: 14.5px; text-align: left; }
-  .snap .is-upload .snap-drop { padding: 10px 12px; }
-  .snap .is-upload .snap-drop b { font-size: 16px; }
-  .snap .snap-album { margin-left: 30px; align-self: flex-start; }
-  /* upload: its QR on the left (like Scan), the heading, name and photo button beside it */
-  .snap .snap-col.is-upload { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 8px 14px; }
+  .snap .snap-col { align-items: stretch; gap: 10px; padding: 14px; text-align: left; border-radius: 12px; }
+  .snap .snap-num { display: none; }
+  .snap .snap-colhead { align-items: flex-start; }
+  .snap .snap-colhead h3 { font-size: 20px; line-height: 1.2; }
+  .snap .snap-colhead p { font-size: 13.5px; line-height: 1.35; }
+  .snap .snap-qr { width: 100%; padding: 5px; }
+  .snap .snap-link { justify-content: center; gap: 6px; min-height: 32px; white-space: nowrap; letter-spacing: 0.14em; }
+  .snap .snap-link svg { width: 15px; height: 15px; }
+  .snap .snap-socials { justify-content: flex-start; gap: 8px; }
+  .snap .snap-socials a, .snap .snap-socials button { width: 38px; height: 38px; }
+  .snap .snap-btn { justify-content: center; min-height: 40px; padding: 0 10px; font-size: 10px; letter-spacing: 0.1em; white-space: nowrap; }
+  .snap .snap-btn svg { width: 15px; height: 15px; flex: none; }
+  .snap .snap-tag, .snap .snap-album { align-self: flex-start; }
+  /* the merged tile: the frame moves from the two columns to their wrapper */
+  .snap .snap-duo.is-merged { display: grid; grid-template-columns: var(--snap-qr) minmax(0, 1fr); align-items: center; gap: 14px; padding: 14px; border: 1px solid color-mix(in srgb, var(--gold) 32%, transparent); border-radius: 12px;
+    background: linear-gradient(180deg, #fffdf9, color-mix(in srgb, var(--paper) 92%, var(--blush))); }
+  .snap .is-merged .snap-col { padding: 0; border: 0; border-radius: 0; background: none; }
+  .snap .is-merged .is-scan { gap: 4px; }
+  .snap .is-merged .is-scan .snap-colhead { display: none; }
+  .snap .is-merged .snap-merged-only { display: inline; }
+  /* scan on its own (share switched off) */
+  .snap .snap-duo:not(.is-merged) .is-scan { display: grid; grid-template-columns: var(--snap-qr) minmax(0, 1fr); align-items: center; gap: 4px 14px; }
+  .snap .snap-duo:not(.is-merged) .is-scan .snap-qr { grid-area: 1 / 1 / span 2; }
+  .snap .snap-duo:not(.is-merged) .is-scan .snap-colhead { grid-area: 1 / 2; align-self: end; }
+  .snap .snap-duo:not(.is-merged) .is-scan .snap-link { grid-area: 2 / 2; align-self: start; justify-self: start; }
+  /* upload */
+  .snap .snap-col.is-upload { display: grid; grid-template-columns: var(--snap-qr) minmax(0, 1fr); align-items: center; gap: 8px 14px; }
   .snap .is-upload > * { grid-column: 2; }
-  .snap .is-upload .snap-upqr { grid-column: 1; grid-row: 1 / span 4; align-self: center; margin: 0; padding: 0; border: 0; gap: 4px; }
-  .snap .is-upload .snap-upqr .snap-qr { width: 86px; padding: 4px; }
+  .snap .is-upload .snap-upqr { grid-column: 1; grid-row: 1 / span 4; align-items: stretch; align-self: center; margin: 0; padding: 0; border: 0; gap: 4px; }
+  .snap .is-upload .snap-upqr .snap-qr { width: 100%; }
   .snap .is-upload .snap-upqr-note { display: none; }
-  .snap .is-upload .snap-name, .snap .is-upload .snap-drop, .snap .is-upload .snap-sending, .snap .is-upload .snap-album { margin-left: 0; }
+  .snap .is-upload .snap-name, .snap .is-upload .snap-drop, .snap .is-upload .snap-sending { width: 100%; max-width: none; }
+  .snap .is-upload .snap-name { padding: 8px 4px; font-size: 16px; text-align: left; }
+  .snap .is-upload .snap-drop { gap: 10px; padding: 10px; }
+  .snap .is-upload .snap-drop svg { flex: none; }
+  .snap .is-upload .snap-drop b { font-size: 15px; line-height: 1.25; }
+}
+/* narrow phones: the share button drops its icon so the label fits beside the QR */
+@media (max-width: 380px) {
+  .snap .snap-btn { padding: 0 6px; letter-spacing: 0.06em; }
+  .snap .snap-btn svg { display: none; }
+  .snap .is-upload .snap-drop { gap: 8px; padding: 10px 8px; }
+}
+@media (max-width: 340px) {
+  .snap .snap-btn { font-size: 9px; letter-spacing: 0.02em; }
+  .snap .is-upload .snap-drop b { font-size: 14px; }
 }

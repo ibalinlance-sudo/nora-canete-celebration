@@ -1,4 +1,5 @@
 "use client";
+import { DROP_AT } from "./CoverMarquee";
 import { useEffect, useId, useRef, type CSSProperties } from "react";
 
 /** Small butterflies in the invitation's colours (sage and champagne), to sit with the leaf corners.
@@ -394,7 +395,7 @@ export function EnvelopeButterflies({ leaving }: { leaving: boolean }) {
       });
       window.dispatchEvent(new CustomEvent("wedding:butterflies", { detail: pts }));
       box.current?.classList.add("handed");
-    }, 1050);
+    }, DROP_AT);
     return () => clearTimeout(t);
   }, [leaving]);
   return (

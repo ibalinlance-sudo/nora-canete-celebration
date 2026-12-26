@@ -156,6 +156,8 @@ export default function SnapShare() {
 
         <div className={`snap-panel reveal d1 ${parts.length === 2 ? "is-two" : parts.length === 1 ? "is-one" : ""}`}>
           <span className="snap-seal" aria-hidden><Monogram /></span>
+          {/* scan + share: two tiles on desktop, one shared tile on phones */}
+          <div className={`snap-duo ${showScan && showShare ? "is-merged" : ""}`}>
           {/* scan */}
           {showScan && <div className="snap-col is-scan">
             <ColHead n={num("scan")} title="Scan" sub="Open the invitation on any phone" />
@@ -165,7 +167,7 @@ export default function SnapShare() {
 
           {/* share */}
           {showShare && <div className="snap-col is-share">
-            <ColHead n={num("share")} title="Share" sub="Send it to family and friends" />
+            <ColHead n={num("share")} title={showScan ? <><span className="snap-merged-only">Scan &amp; </span>Share</> : "Share"} sub="Send it to family and friends" />
             <ul className="snap-socials">
               {links.map((l) => (
                 <li key={l.key}>
@@ -185,6 +187,7 @@ export default function SnapShare() {
               </button>
             )}
           </div>}
+          </div>
 
           {/* upload */}
           {showUpload && (
@@ -261,7 +264,7 @@ export default function SnapShare() {
   );
 }
 
-function ColHead({ n, title, sub }: { n: string; title: string; sub: string }) {
+function ColHead({ n, title, sub }: { n: string; title: React.ReactNode; sub: string }) {
   return (
     <div className="snap-colhead">
       {n && <span className="snap-num">{n}</span>}

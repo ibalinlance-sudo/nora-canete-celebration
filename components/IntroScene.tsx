@@ -3,7 +3,7 @@
 // Tapping the seal (or the button) breaks the seal in a burst of light, lifts the flap and draws the long card out; it waits there for the guest
 // to tap "View Invitation" (or the card), then the envelope sinks away and the card dissolves into the hero.
 // closed → opening (seal cracks and falls away in a burst of light, flap folds back) → rising (card drawn out) → ready (waiting for the guest)
-// → leaving (envelope sinks, scene fades) → open (removed)
+// → leaving (envelope sinks, the photos behind stop and drop away one by one: CoverMarquee.tsx) → open (removed)
 // Styles: app/styles/envelope.css · timings: open() / proceed() in Opening.tsx
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { useWedding } from "./WeddingProvider";
@@ -12,6 +12,7 @@ import { defaultWedding, hostNames } from "@/lib/wedding";
 import Monogram from "./Monogram";
 import CoupleName, { Occasion } from "./CoupleName";
 import Corners from "./Corners";
+import CoverMarquee from "./CoverMarquee";
 import { EnvelopeButterflies } from "./Butterflies";
 import { Divider, Flourish } from "./Icons";
 
@@ -70,6 +71,7 @@ export default function IntroScene({ stage, guest, onOpen, onContinue }: Props) 
 
   return (
     <div className={`cover is-${stage}`} role="dialog" aria-modal="true" aria-label={`Invitation to ${hostNames(wedding)}’s ${wedding.occasion}`}>
+      <CoverMarquee leaving={stage === "leaving"} />
       <div className="cover-motes" aria-hidden>
         {MOTES.map((m, i) => <span key={i} className="mote" style={m} />)}
       </div>
